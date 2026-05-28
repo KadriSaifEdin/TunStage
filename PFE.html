@@ -1,0 +1,2856 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TunStage — Stages & PFE en Tunisie</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #f8fafd;
+  --surface: #ffffff;
+  --surface2: #f0f4fa;
+  --surface3: #e8eef8;
+  --primary: #1e40af;
+  --primary-light: #3b82f6;
+  --primary-glow: rgba(59,130,246,0.15);
+  --accent: #0ea5e9;
+  --accent2: #06b6d4;
+  --gold: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --text: #0f172a;
+  --text2: #334155;
+  --text3: #64748b;
+  --text4: #94a3b8;
+  --border: rgba(15,23,42,0.08);
+  --border2: rgba(15,23,42,0.14);
+  --shadow: 0 1px 3px rgba(15,23,42,0.06), 0 4px 16px rgba(15,23,42,0.06);
+  --shadow-md: 0 4px 20px rgba(15,23,42,0.08), 0 1px 4px rgba(15,23,42,0.06);
+  --shadow-lg: 0 8px 40px rgba(15,23,42,0.12);
+  --r: 12px;
+  --r-sm: 8px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --nav-h: 64px;
+  --font-head: 'Times New Roman', Times, serif;
+  --font-body: 'Times New Roman', Times, serif;
+  --transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"] {
+  --bg: #080e1c;
+  --surface: #0f1729;
+  --surface2: #162035;
+  --surface3: #1e2d48;
+  --primary: #3b82f6;
+  --primary-light: #60a5fa;
+  --primary-glow: rgba(59,130,246,0.2);
+  --gold: #fbbf24;
+  --success: #34d399;
+  --danger: #f87171;
+  --text: #f1f5f9;
+  --text2: #cbd5e1;
+  --text3: #94a3b8;
+  --text4: #475569;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.25);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.4);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+  font-size: 15px;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+img { max-width: 100%; }
+h1,h2,h3,h4,h5 { font-family: var(--font-head); line-height: 1.25; color: var(--text); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+/* ── NAV ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center;
+  padding: 0 24px;
+  gap: 8px;
+  transition: var(--transition);
+}
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: 20px; font-weight: 800;
+  color: var(--primary);
+  display: flex; align-items: center; gap: 8px;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+.nav-logo .dot { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 2px; flex: 1; }
+.nav-link {
+  padding: 7px 13px; border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 500; color: var(--text3);
+  border: none; background: none;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--primary); background: var(--primary-glow);
+}
+.nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.btn-icon {
+  width: 38px; height: 38px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text2); font-size: 16px;
+  transition: var(--transition); position: relative;
+}
+.btn-icon:hover { background: var(--surface3); color: var(--primary); border-color: var(--primary-light); }
+.notif-dot {
+  position: absolute; top: 6px; right: 6px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--danger);
+  border: 2px solid var(--surface);
+}
+.btn { 
+  padding: 8px 18px; border-radius: var(--r-sm);
+  font-size: 14px; font-weight: 600;
+  border: none; transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-glow); }
+.btn-ghost { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--surface3); }
+.hamburger { display: none; }
+
+/* ── PAGES ── */
+.page { display: none; padding-top: calc(var(--nav-h) + 38px); min-height: 100vh; }
+.page.active { display: block; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0f1f45 0%, #1e3a8a 50%, #1e40af 100%);
+  padding: 80px 24px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 70% 50%, rgba(59,130,246,0.25) 0%, transparent 60%),
+              radial-gradient(circle at 20% 80%, rgba(6,182,212,0.15) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(59,130,246,0.2);
+  border: 1px solid rgba(59,130,246,0.4);
+  border-radius: 99px; padding: 5px 14px;
+  font-size: 13px; color: #93c5fd; font-weight: 500;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 800; color: #fff;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+.hero h1 span { color: #60a5fa; }
+.hero p { font-size: 18px; color: #93c5fd; margin-bottom: 36px; font-weight: 300; }
+.hero-search {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--r-xl);
+  padding: 8px;
+  display: flex; gap: 8px; align-items: center;
+  max-width: 680px; margin: 0 auto 32px;
+  backdrop-filter: blur(10px);
+}
+.hero-search input {
+  flex: 1; border: none; background: transparent;
+  font-family: var(--font-body); font-size: 15px; color: #fff;
+  padding: 8px 12px; outline: none;
+}
+.hero-search input::placeholder { color: rgba(255,255,255,0.45); }
+.hero-search select {
+  border: none; background: rgba(255,255,255,0.1);
+  color: #fff; font-family: var(--font-body); font-size: 14px;
+  padding: 8px 12px; border-radius: var(--r-sm); outline: none;
+  cursor: pointer;
+}
+.hero-search select option { background: #1e3a8a; }
+.hero-search .btn-search {
+  background: var(--primary-light); color: #fff;
+  border: none; border-radius: var(--r-sm);
+  padding: 10px 22px; font-size: 15px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: var(--transition);
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-search .btn-search:hover { background: #2563eb; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.hero-tag {
+  padding: 5px 14px; border-radius: 99px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #bfdbfe; font-size: 13px; cursor: pointer;
+  transition: var(--transition);
+}
+.hero-tag:hover { background: rgba(59,130,246,0.3); color: #fff; border-color: #60a5fa; }
+.hero-stats {
+  display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+  margin-top: 60px; padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  position: relative; z-index: 1;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num {
+  font-family: var(--font-head);
+  font-size: 32px; font-weight: 800; color: #fff;
+  display: block;
+}
+.hero-stat .lbl { font-size: 13px; color: #93c5fd; }
+
+/* ── CONTAINER ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 60px 0; }
+.section-header { margin-bottom: 36px; }
+.section-header h2 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+.section-header p { color: var(--text3); font-size: 15px; }
+.section-title-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px;
+}
+.section-title-row h2 { font-size: 22px; font-weight: 700; }
+.view-all { font-size: 14px; color: var(--primary); font-weight: 500; display: flex; align-items: center; gap: 4px; }
+.view-all:hover { text-decoration: underline; }
+
+/* ── CARDS GRID ── */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.cards-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+.cards-grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+
+/* ── STAGE CARD ── */
+.stage-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.stage-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: var(--primary-light); }
+.stage-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  opacity: 0;
+  transition: var(--transition);
+}
+.stage-card:hover::before { opacity: 1; }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.company-logo {
+  width: 44px; height: 44px; border-radius: var(--r-sm);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: var(--primary);
+  font-family: var(--font-head);
+  flex-shrink: 0;
+}
+.fav-btn {
+  background: none; border: none;
+  color: var(--text4); font-size: 18px;
+  transition: var(--transition); padding: 2px;
+}
+.fav-btn.active, .fav-btn:hover { color: var(--danger); }
+.card-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+.card-company { font-size: 13px; color: var(--text3); margin-bottom: 10px; }
+.card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.badge {
+  font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 99px;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.badge-blue { background: rgba(59,130,246,0.1); color: #2563eb; }
+.badge-teal { background: rgba(6,182,212,0.1); color: #0891b2; }
+.badge-green { background: rgba(16,185,129,0.1); color: #059669; }
+.badge-orange { background: rgba(249,115,22,0.1); color: #ea580c; }
+.badge-purple { background: rgba(139,92,246,0.1); color: #7c3aed; }
+.badge-gray { background: var(--surface2); color: var(--text3); border: 1px solid var(--border); }
+[data-theme="dark"] .badge-blue { background: rgba(59,130,246,0.15); color: #93c5fd; }
+[data-theme="dark"] .badge-teal { background: rgba(6,182,212,0.15); color: #67e8f9; }
+[data-theme="dark"] .badge-green { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+[data-theme="dark"] .badge-orange { background: rgba(249,115,22,0.15); color: #fdba74; }
+[data-theme="dark"] .badge-purple { background: rgba(139,92,246,0.15); color: #c4b5fd; }
+.card-meta { display: flex; gap: 12px; font-size: 12px; color: var(--text4); flex-wrap: wrap; }
+.card-meta span { display: flex; align-items: center; gap: 4px; }
+.card-footer { 
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+}
+.card-footer .salary { font-size: 14px; font-weight: 600; color: var(--success); }
+.apply-btn {
+  background: var(--primary); color: #fff;
+  border: none; border-radius: var(--r-sm);
+  padding: 7px 16px; font-size: 13px; font-weight: 600;
+  transition: var(--transition); cursor: pointer;
+}
+.apply-btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+
+/* ── FILTERS ── */
+.filters-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 16px 20px;
+  margin-bottom: 28px;
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+}
+.filter-group { display: flex; flex-direction: column; gap: 5px; min-width: 140px; flex: 1; }
+.filter-group label { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+.filter-group select, .filter-group input {
+  padding: 8px 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  color: var(--text); font-family: var(--font-body); font-size: 14px;
+  outline: none; transition: var(--transition);
+}
+.filter-group select:focus, .filter-group input:focus {
+  border-color: var(--primary-light); box-shadow: 0 0 0 3px var(--primary-glow);
+}
+.filter-actions { display: flex; gap: 8px; align-items: flex-end; }
+
+/* ── PFE IDEAS ── */
+.pfe-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.pfe-card:hover { box-shadow: var(--shadow-md); border-color: var(--accent); transform: translateY(-2px); }
+.pfe-difficulty {
+  display: flex; align-items: center; gap: 4px; margin-bottom: 10px;
+}
+.diff-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border2);
+}
+.diff-easy .diff-dot:nth-child(-n+1) { background: var(--success); }
+.diff-medium .diff-dot:nth-child(-n+2) { background: var(--gold); }
+.diff-hard .diff-dot:nth-child(-n+3) { background: var(--danger); }
+.diff-label { font-size: 12px; color: var(--text3); margin-left: 4px; }
+.pfe-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.pfe-desc { font-size: 13px; color: var(--text3); line-height: 1.5; margin-bottom: 12px; }
+.tech-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+.tech-tag {
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px;
+  background: var(--surface3); color: var(--text2);
+  font-family: 'Courier New', monospace;
+  border: 1px solid var(--border);
+}
+
+/* ── COMPANY CARD ── */
+.company-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  transition: var(--transition);
+}
+.company-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary-light); transform: translateY(-2px); }
+.company-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.co-logo {
+  width: 52px; height: 52px; border-radius: var(--r-sm);
+  background: var(--surface2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 800; color: var(--primary); font-family: var(--font-head);
+  flex-shrink: 0;
+}
+.co-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.co-info .location { font-size: 13px; color: var(--text3); display: flex; align-items: center; gap: 4px; }
+.stars { color: var(--gold); font-size: 13px; }
+.stars span { color: var(--text3); font-size: 12px; margin-left: 4px; font-family: var(--font-body); }
+.co-body { font-size: 13px; color: var(--text3); margin-bottom: 12px; }
+.co-footer { display: flex; gap: 8px; }
+.co-link {
+  font-size: 13px; color: var(--primary); display: flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--r-sm);
+  background: var(--primary-glow); transition: var(--transition);
+}
+.co-link:hover { background: rgba(59,130,246,0.2); }
+
+/* ── CV TEMPLATES ── */
+.cv-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.cv-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.cv-preview {
+  height: 200px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+  position: relative; overflow: hidden;
+}
+.cv-preview::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0.05) 60%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0.05) 60%, transparent 60%);
+  background-size: 30px 30px;
+}
+.cv-preview .cv-mini {
+  background: #fff; border-radius: 8px; padding: 12px;
+  width: 120px; height: 160px; position: relative; z-index: 1;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.cv-mini-line { height: 6px; border-radius: 3px; margin-bottom: 6px; }
+.cv-info { padding: 16px; }
+.cv-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.cv-info p { font-size: 13px; color: var(--text3); margin-bottom: 14px; }
+.cv-actions { display: flex; gap: 8px; }
+
+/* ── CATEGORIES SIDEBAR ── */
+.page-layout { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; }
+.sidebar {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 16px;
+  position: sticky; top: calc(var(--nav-h) + 20px);
+}
+.sidebar-title { font-size: 12px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 8px; margin-bottom: 8px; }
+.sidebar-item {
+  padding: 8px 12px; border-radius: var(--r-sm);
+  font-size: 14px; color: var(--text2);
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; transition: var(--transition);
+}
+.sidebar-item:hover, .sidebar-item.active {
+  background: var(--primary-glow); color: var(--primary);
+}
+.sidebar-count {
+  font-size: 12px; padding: 2px 8px; border-radius: 99px;
+  background: var(--surface2); color: var(--text3);
+}
+.sidebar-item.active .sidebar-count {
+  background: rgba(59,130,246,0.15); color: var(--primary);
+}
+
+/* ── NOTIF PANEL ── */
+.notif-panel {
+  position: fixed; top: calc(var(--nav-h) + 8px); right: 16px; z-index: 2000;
+  width: 360px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  display: none;
+}
+.notif-panel.open { display: block; animation: slideDown 0.2s ease; }
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.notif-header {
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.notif-header h3 { font-size: 15px; font-weight: 700; }
+.notif-item {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  display: flex; gap: 10px; cursor: pointer; transition: var(--transition);
+}
+.notif-item:hover { background: var(--surface2); }
+.notif-item.unread { background: rgba(59,130,246,0.04); }
+.notif-icon {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.notif-icon.blue { background: rgba(59,130,246,0.1); color: var(--primary); }
+.notif-icon.green { background: rgba(16,185,129,0.1); color: var(--success); }
+.notif-icon.orange { background: rgba(249,115,22,0.1); color: #ea580c; }
+.notif-text { flex: 1; }
+.notif-text p { font-size: 13px; line-height: 1.4; color: var(--text2); }
+.notif-text span { font-size: 11px; color: var(--text4); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--surface); border-radius: var(--r-xl);
+  border: 1px solid var(--border2); box-shadow: var(--shadow-lg);
+  width: 100%; max-width: 440px;
+  animation: scaleIn 0.25s ease;
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.modal-header {
+  padding: 24px 24px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.modal-header h2 { font-size: 20px; font-weight: 700; }
+.modal-close {
+  width: 32px; height: 32px; border-radius: var(--r-sm);
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text3); display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition); font-size: 14px;
+}
+.modal-close:hover { background: var(--surface3); color: var(--text); }
+.modal-body { padding: 0 24px 24px; }
+.tabs { display: flex; background: var(--surface2); border-radius: var(--r-sm); padding: 4px; gap: 4px; margin-bottom: 20px; }
+.tab {
+  flex: 1; padding: 8px; border-radius: 6px; font-size: 14px; font-weight: 600;
+  border: none; background: transparent; color: var(--text3);
+  cursor: pointer; transition: var(--transition);
+}
+.tab.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow); }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 5px; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 10px 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--border2); background: var(--surface2);
+  color: var(--text); font-family: var(--font-body); font-size: 14px; outline: none;
+  transition: var(--transition);
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--primary-light); box-shadow: 0 0 0 3px var(--primary-glow);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-footer { font-size: 13px; color: var(--text3); text-align: center; margin-top: 14px; }
+.form-footer a { color: var(--primary); font-weight: 500; }
+
+/* ── PROFILE ── */
+.profile-banner {
+  height: 160px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  position: relative;
+}
+.profile-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--surface);
+  border: 4px solid var(--surface);
+  position: absolute; bottom: -36px; left: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800; color: var(--primary); font-family: var(--font-head);
+  box-shadow: var(--shadow);
+}
+.profile-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); overflow: hidden; margin-bottom: 20px;
+}
+.profile-info { padding: 50px 28px 20px; }
+.profile-info h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.profile-info p { font-size: 14px; color: var(--text3); margin-bottom: 14px; }
+.profile-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text3); }
+.profile-meta span { display: flex; align-items: center; gap: 5px; }
+.profile-tabs { border-top: 1px solid var(--border); padding: 0 28px; display: flex; gap: 4px; }
+.profile-tab {
+  padding: 12px 16px; font-size: 14px; font-weight: 500; color: var(--text3);
+  border-bottom: 2px solid transparent; border-radius: 0;
+  cursor: pointer; transition: var(--transition); background: none; border-left: none; border-right: none; border-top: none;
+  margin-bottom: -1px;
+}
+.profile-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* ── ADMIN DASHBOARD ── */
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 20px;
+  display: flex; align-items: center; gap: 16px;
+  transition: var(--transition);
+}
+.stat-card:hover { box-shadow: var(--shadow-md); }
+.stat-icon {
+  width: 48px; height: 48px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.stat-icon.blue { background: rgba(59,130,246,0.1); color: var(--primary); }
+.stat-icon.green { background: rgba(16,185,129,0.1); color: var(--success); }
+.stat-icon.orange { background: rgba(249,115,22,0.1); color: #ea580c; }
+.stat-icon.purple { background: rgba(139,92,246,0.1); color: #7c3aed; }
+.stat-body {}
+.stat-num { font-size: 26px; font-weight: 700; font-family: var(--font-head); }
+.stat-label { font-size: 13px; color: var(--text3); }
+.stat-change { font-size: 12px; font-weight: 500; }
+.stat-change.up { color: var(--success); }
+.stat-change.down { color: var(--danger); }
+
+/* ── DATA TABLE ── */
+.data-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 700;
+  color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em;
+  background: var(--surface2); border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 12px 16px; font-size: 14px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--surface2); }
+.status-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600;
+}
+.status-active { background: rgba(16,185,129,0.1); color: var(--success); }
+.status-pending { background: rgba(245,158,11,0.1); color: var(--gold); }
+.status-rejected { background: rgba(239,68,68,0.1); color: var(--danger); }
+.action-btns { display: flex; gap: 4px; }
+.act-btn {
+  padding: 5px 10px; border-radius: var(--r-sm); font-size: 12px; font-weight: 500;
+  border: 1px solid var(--border); background: var(--surface2); color: var(--text2);
+  cursor: pointer; transition: var(--transition);
+}
+.act-btn:hover { background: var(--surface3); }
+.act-btn.danger { color: var(--danger); border-color: rgba(239,68,68,0.3); }
+.act-btn.danger:hover { background: rgba(239,68,68,0.1); }
+.act-btn.primary { color: var(--primary); border-color: rgba(59,130,246,0.3); }
+.act-btn.primary:hover { background: var(--primary-glow); }
+
+/* ── CHART BARS ── */
+.chart-bar-wrap { display: flex; gap: 6px; align-items: flex-end; height: 120px; padding: 0 8px; }
+.chart-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.chart-bar {
+  width: 100%; background: var(--primary);
+  border-radius: 4px 4px 0 0; transition: height 0.8s ease;
+  min-height: 4px; cursor: pointer; position: relative;
+}
+.chart-bar:hover { background: var(--primary-light); }
+.chart-bar-label { font-size: 11px; color: var(--text4); }
+.chart-bar-val { font-size: 11px; color: var(--text3); font-weight: 600; }
+
+/* ── TOAST ── */
+.toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 12px 16px;
+  box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 10px;
+  font-size: 14px; min-width: 260px; max-width: 360px;
+  animation: toastIn 0.3s ease;
+}
+@keyframes toastIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+.toast.success { border-left: 3px solid var(--success); }
+.toast.info { border-left: 3px solid var(--primary); }
+.toast.error { border-left: 3px solid var(--danger); }
+
+/* ── SEARCH RESULTS ── */
+.results-count { font-size: 14px; color: var(--text3); margin-bottom: 20px; }
+.results-count strong { color: var(--text); }
+.search-highlight { background: rgba(59,130,246,0.15); color: var(--primary); border-radius: 2px; padding: 0 2px; }
+
+/* ── FAQ ── */
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); margin-bottom: 10px; overflow: hidden;
+}
+.faq-q {
+  padding: 16px 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; font-size: 15px; transition: var(--transition);
+}
+.faq-q:hover { background: var(--surface2); }
+.faq-q i { color: var(--text3); font-size: 14px; transition: transform 0.2s; }
+.faq-item.open .faq-q i { transform: rotate(180deg); }
+.faq-a { 
+  padding: 0 20px; max-height: 0; overflow: hidden; 
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  font-size: 14px; color: var(--text3); line-height: 1.7;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 16px; }
+
+/* ── FREE STUDENT BADGE ── */
+.free-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  background: linear-gradient(90deg, rgba(16,185,129,0.18), rgba(6,182,212,0.18));
+  border: 1px solid rgba(16,185,129,0.45);
+  color: var(--success);
+  animation: freePulse 2.4s ease-in-out infinite;
+}
+@keyframes freePulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  50%      { box-shadow: 0 0 0 4px rgba(16,185,129,0.12); }
+}
+.stage-card.free-card { border-color: rgba(16,185,129,0.3); }
+.stage-card.free-card::after {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  border-style: solid; border-width: 0 32px 32px 0;
+  border-color: transparent var(--success) transparent transparent;
+  opacity: .55;
+}
+/* ── STUDENT VERIFIED BADGE ── */
+.student-verified-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: linear-gradient(90deg, rgba(16,185,129,0.15), rgba(6,182,212,0.15));
+  border: 1px solid rgba(16,185,129,0.5);
+  border-radius: 99px; padding: 4px 12px;
+  font-size: 12px; font-weight: 700; color: var(--success);
+}
+.student-verified-badge i { font-size: 11px; }
+
+/* ── STUDENT PORTAL PAGE ── */
+.student-portal-hero {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 40%, #0f766e 100%);
+  border-radius: var(--r-xl); padding: 40px 36px;
+  position: relative; overflow: hidden; margin-bottom: 32px;
+}
+.student-portal-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.student-portal-hero-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+.student-portal-hero h2 { font-size: 28px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+.student-portal-hero p { font-size: 15px; color: #6ee7b7; max-width: 500px; }
+.student-portal-stats { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+.student-portal-stat { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); border-radius: var(--r-lg); padding: 14px 20px; text-align: center; }
+.student-portal-stat .big { font-size: 26px; font-weight: 800; color: #fff; display: block; font-family: var(--font-head); }
+.student-portal-stat .sm  { font-size: 12px; color: #6ee7b7; }
+.student-perks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.student-perk-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: var(--transition); cursor: pointer;
+}
+.student-perk-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--success); }
+.perk-icon {
+  width: 46px; height: 46px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.perk-icon.green  { background: rgba(16,185,129,0.12); color: var(--success); }
+.perk-icon.blue   { background: rgba(59,130,246,0.12);  color: var(--primary); }
+.perk-icon.purple { background: rgba(139,92,246,0.12);  color: #7c3aed; }
+.perk-icon.orange { background: rgba(249,115,22,0.12);  color: #ea580c; }
+.student-perk-card h4 { font-size: 14px; font-weight: 700; }
+.student-perk-card p  { font-size: 13px; color: var(--text3); line-height: 1.5; }
+.perk-tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; }
+.perk-tag.free  { background: rgba(16,185,129,0.12); color: var(--success); border: 1px solid rgba(16,185,129,0.35); }
+.perk-tag.new   { background: rgba(59,130,246,0.12);  color: var(--primary);  border: 1px solid rgba(59,130,246,0.35); }
+
+/* ── STUDENT AUTH OPTION ── */
+.student-option-box {
+  border: 2px solid var(--border);
+  border-radius: var(--r-lg); padding: 14px 16px;
+  margin-bottom: 14px; cursor: pointer;
+  transition: var(--transition); display: flex; align-items: center; gap: 12px;
+}
+.student-option-box:hover { border-color: var(--success); background: rgba(16,185,129,0.05); }
+.student-option-box.selected { border-color: var(--success); background: rgba(16,185,129,0.08); }
+.student-option-box .sopt-icon { width: 38px; height: 38px; background: rgba(16,185,129,0.12); border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; color: var(--success); font-size: 16px; flex-shrink: 0; }
+.student-option-box .sopt-text h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.student-option-box .sopt-text p  { font-size: 12px; color: var(--text3); margin: 0; }
+.student-option-check { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: 10px; transition: var(--transition); flex-shrink: 0; }
+.student-option-box.selected .student-option-check { background: var(--success); border-color: var(--success); color: #fff; }
+
+/* ── FREE TOGGLE BUTTON ── */
+.free-toggle {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; border-radius: var(--r-sm);
+  border: 1.5px solid rgba(16,185,129,0.35);
+  background: transparent; color: var(--text3);
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: var(--transition); white-space: nowrap;
+}
+.free-toggle:hover { background: rgba(16,185,129,0.08); color: var(--success); border-color: var(--success); }
+.free-toggle.active { background: rgba(16,185,129,0.12); color: var(--success); border-color: var(--success); }
+.free-toggle .toggle-dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(16,185,129,0.18); border: 1.5px solid rgba(16,185,129,0.45);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: var(--success); transition: var(--transition);
+}
+.free-toggle.active .toggle-dot { background: var(--success); color: #fff; border-color: var(--success); }
+/* ── FREE STAGES SECTION ── */
+.free-section-banner {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #0f766e 100%);
+  border-radius: var(--r-xl); padding: 28px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px; flex-wrap: wrap; margin-bottom: 32px;
+  position: relative; overflow: hidden;
+}
+.free-section-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.free-banner-text { position: relative; z-index: 1; }
+.free-banner-text h3 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.free-banner-text p  { font-size: 14px; color: #6ee7b7; margin: 0; }
+.free-banner-btn {
+  position: relative; z-index: 1; flex-shrink: 0;
+  padding: 11px 24px; border-radius: var(--r-sm); border: none;
+  background: #10b981; color: #fff; font-family: var(--font-body);
+  font-size: 14px; font-weight: 700; cursor: pointer; transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.free-banner-btn:hover { background: #059669; transform: translateY(-1px); }
+.free-count-pill {
+  position: relative; z-index: 1;
+  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+  border-radius: var(--r-xl); padding: 12px 20px; text-align: center; flex-shrink: 0;
+}
+.free-count-pill .big { font-family: var(--font-head); font-size: 32px; font-weight: 800; color: #fff; display: block; }
+.free-count-pill .sm  { font-size: 12px; color: #6ee7b7; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.contact-info { }
+.contact-info h2 { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+.contact-info p { color: var(--text3); margin-bottom: 28px; font-size: 15px; }
+.contact-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: center; }
+.contact-item-icon {
+  width: 44px; height: 44px; border-radius: var(--r-sm);
+  background: var(--primary-glow); color: var(--primary);
+  display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.contact-item-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.contact-item-text p { font-size: 13px; color: var(--text3); margin: 0; }
+.contact-form-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 32px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 48px 24px 24px; margin-top: 60px;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+.footer-brand h3 { font-family: var(--font-head); font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+.footer-brand p { font-size: 14px; color: var(--text3); line-height: 1.6; max-width: 280px; }
+.footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text2); margin-bottom: 14px; }
+.footer-col a { display: block; font-size: 14px; color: var(--text3); margin-bottom: 8px; transition: var(--transition); }
+.footer-col a:hover { color: var(--primary); }
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding-top: 24px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  font-size: 13px; color: var(--text4);
+}
+.social-links { display: flex; gap: 8px; }
+.social-link {
+  width: 34px; height: 34px; border-radius: var(--r-sm);
+  background: var(--surface2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text3); font-size: 15px; transition: var(--transition);
+}
+.social-link:hover { background: var(--primary-glow); color: var(--primary); border-color: var(--primary-light); }
+
+/* ── PAGINATION ── */
+.pagination {
+  display: flex; gap: 4px; justify-content: center; align-items: center;
+  padding: 32px 0;
+}
+.page-btn {
+  width: 36px; height: 36px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 500; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text2); cursor: pointer; transition: var(--transition);
+}
+.page-btn:hover, .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.page-btn.prev, .page-btn.next { width: auto; padding: 0 14px; gap: 6px; font-size: 13px; }
+
+/* ── MISC ── */
+.empty-state {
+  text-align: center; padding: 60px 20px;
+  color: var(--text3); font-size: 15px;
+}
+.empty-state i { font-size: 48px; display: block; margin-bottom: 16px; opacity: 0.3; }
+.empty-state h3 { font-size: 18px; color: var(--text2); margin-bottom: 8px; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border2); color: var(--text2); cursor: pointer;
+  transition: var(--transition); background: var(--surface);
+}
+.chip:hover, .chip.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+.progress-bar-wrap { background: var(--surface2); border-radius: 99px; height: 6px; overflow: hidden; }
+.progress-bar { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 99px; }
+.section-waves {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #f0f6ff 0%, #e8f0fe 100%);
+  padding: 60px 24px;
+}
+[data-theme="dark"] .section-waves { background: linear-gradient(135deg, #0a1525 0%, #0f1e38 100%); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .page-layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 24px; }
+  .hero-stat .num { font-size: 26px; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 50px 20px 70px; }
+  .hero h1 { font-size: 28px; }
+  .hero p { font-size: 15px; }
+  .hero-search { flex-wrap: wrap; }
+  .hero-search select { display: none; }
+  .cards-grid, .cards-grid-2 { grid-template-columns: 1fr; }
+  .cards-grid-4 { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .filters-bar { flex-direction: column; }
+  .filter-group { min-width: 0; width: 100%; }
+  .section { padding: 40px 0; }
+}
+@media (max-width: 400px) {
+  .cards-grid-4 { grid-template-columns: 1fr; }
+}
+.mobile-menu {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0; z-index: 999;
+  background: var(--surface); padding: 20px 16px;
+  flex-direction: column; gap: 4px;
+  border-top: 1px solid var(--border);
+  overflow-y: auto;
+}
+.mobile-menu.open { display: flex; }
+.mobile-nav-link {
+  padding: 12px 16px; border-radius: var(--r-sm);
+  font-size: 15px; font-weight: 500; color: var(--text2);
+  border: none; background: none; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  transition: var(--transition);
+}
+.mobile-nav-link:hover, .mobile-nav-link.active {
+  background: var(--primary-glow); color: var(--primary);
+}
+.feature-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 24px; text-align: center;
+  transition: var(--transition);
+}
+.feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.feature-icon {
+  width: 56px; height: 56px; border-radius: var(--r-sm);
+  margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.feature-icon.blue { background: rgba(59,130,246,0.1); color: var(--primary); }
+.feature-icon.teal { background: rgba(6,182,212,0.1); color: var(--accent); }
+.feature-icon.green { background: rgba(16,185,129,0.1); color: var(--success); }
+.feature-icon.purple { background: rgba(139,92,246,0.1); color: #7c3aed; }
+.feature-icon.orange { background: rgba(249,115,22,0.1); color: #ea580c; }
+.feature-icon.gold { background: rgba(245,158,11,0.1); color: var(--gold); }
+.feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.feature-card p { font-size: 13px; color: var(--text3); }
+.report-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 18px;
+  display: flex; gap: 14px; align-items: center;
+  transition: var(--transition);
+}
+.report-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary-light); transform: translateY(-1px); }
+.report-icon {
+  width: 48px; height: 60px; background: rgba(239,68,68,0.08);
+  border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center;
+  font-size: 24px; color: var(--danger); flex-shrink: 0;
+  border: 1px solid rgba(239,68,68,0.2);
+  position: relative;
+}
+.report-icon::after {
+  content: 'PDF'; font-size: 9px; font-weight: 800;
+  color: var(--danger); position: absolute; bottom: 6px;
+  font-family: var(--font-head); letter-spacing: 0.05em;
+}
+.report-info { flex: 1; }
+.report-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+.report-info p { font-size: 12px; color: var(--text3); margin-bottom: 8px; }
+.review-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 20px;
+}
+.review-header { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.review-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--primary-glow); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+}
+.review-meta h4 { font-size: 14px; font-weight: 600; }
+.review-meta span { font-size: 12px; color: var(--text4); }
+.review-text { font-size: 14px; color: var(--text3); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <i class="fas fa-graduation-cap"></i> TunStage<span class="dot">.</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')"><i class="fas fa-home" style="margin-right:5px;font-size:13px;"></i>Accueil</button>
+    <button class="nav-link" onclick="showPage('stages')"><i class="fas fa-briefcase" style="margin-right:5px;font-size:13px;"></i>Stages</button>
+    <button class="nav-link" id="navFreeStages" onclick="showPage('free-stages')" style="color:var(--success);"><i class="fas fa-graduation-cap" style="margin-right:5px;font-size:13px;"></i>Gratuit Étudiant</button>
+    <button class="nav-link" onclick="showPage('pfe')"><i class="fas fa-lightbulb" style="margin-right:5px;font-size:13px;"></i>Idées PFE</button>
+    <button class="nav-link" onclick="showPage('companies')"><i class="fas fa-building" style="margin-right:5px;font-size:13px;"></i>Sociétés</button>
+    <button class="nav-link" onclick="showPage('cv')"><i class="fas fa-file-alt" style="margin-right:5px;font-size:13px;"></i>CV</button>
+    <button class="nav-link" onclick="showPage('reports')"><i class="fas fa-file-pdf" style="margin-right:5px;font-size:13px;"></i>Rapports</button>
+    <button class="nav-link" onclick="showPage('contact')"><i class="fas fa-envelope" style="margin-right:5px;font-size:13px;"></i>Contact</button>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-icon" id="themeBtn" title="Mode sombre" onclick="toggleTheme()">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+    <button class="btn-icon" id="notifBtn" title="Notifications" onclick="toggleNotif()">
+      <i class="fas fa-bell"></i>
+      <span class="notif-dot" id="notifDot" style="display:none;"></span>
+    </button>
+    <button class="btn btn-outline" onclick="openAuth()" id="loginBtn" style="font-size:13px;padding:7px 16px;">
+      <i class="fas fa-user"></i> Connexion
+    </button>
+    <button class="btn btn-ghost" onclick="showPage('admin')" style="font-size:13px;padding:7px 14px;" title="Admin">
+      <i class="fas fa-cog"></i>
+    </button>
+    <button class="btn-icon hamburger" onclick="toggleMobileMenu()">
+      <i class="fas fa-bars" id="hamburgerIcon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- STUDENT FREE BANNER -->
+<div id="freeBanner" style="background:linear-gradient(90deg,#1e40af,#0ea5e9);color:#fff;text-align:center;padding:9px 20px;font-size:13px;font-weight:600;position:fixed;top:var(--nav-h);left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:center;gap:10px;">
+  <i class="fas fa-graduation-cap"></i>
+  🎓 TunStage est <span style="background:rgba(255,255,255,0.25);border-radius:4px;padding:1px 8px;margin:0 4px;">100% GRATUIT</span> pour tous les étudiants universitaires tunisiens — Inscrivez-vous avec votre email universitaire !
+  <button onclick="document.getElementById('freeBanner').style.display='none'" style="background:rgba(255,255,255,0.2);border:none;color:#fff;border-radius:4px;padding:2px 8px;cursor:pointer;font-size:12px;margin-left:8px;">✕</button>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-nav-link active" onclick="showPage('home');closeMobileMenu()"><i class="fas fa-home"></i>Accueil</button>
+  <button class="mobile-nav-link" onclick="showPage('stages');closeMobileMenu()"><i class="fas fa-briefcase"></i>Stages</button>
+  <button class="mobile-nav-link" onclick="showPage('free-stages');closeMobileMenu()" style="color:var(--success);"><i class="fas fa-graduation-cap"></i>Stages Gratuits Étudiant</button>
+  <button class="mobile-nav-link" onclick="showPage('pfe');closeMobileMenu()"><i class="fas fa-lightbulb"></i>Idées PFE</button>
+  <button class="mobile-nav-link" onclick="showPage('companies');closeMobileMenu()"><i class="fas fa-building"></i>Sociétés IT</button>
+  <button class="mobile-nav-link" onclick="showPage('cv');closeMobileMenu()"><i class="fas fa-file-alt"></i>Templates CV</button>
+  <button class="mobile-nav-link" onclick="showPage('reports');closeMobileMenu()"><i class="fas fa-file-pdf"></i>Rapports PFE</button>
+  <button class="mobile-nav-link" onclick="showPage('contact');closeMobileMenu()"><i class="fas fa-envelope"></i>Contact</button>
+  <hr style="border-color:var(--border);margin:8px 0;">
+  <button class="mobile-nav-link" onclick="openAuth();closeMobileMenu()"><i class="fas fa-sign-in-alt"></i>Connexion / Inscription</button>
+  <button class="mobile-nav-link" onclick="showPage('admin');closeMobileMenu()"><i class="fas fa-shield-alt"></i>Dashboard Admin</button>
+</div>
+
+<!-- NOTIFICATIONS PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <h3>Notifications <span style="background:var(--danger);color:#fff;border-radius:99px;padding:1px 8px;font-size:11px;margin-left:4px;">3</span></h3>
+    <button class="modal-close" onclick="toggleNotif()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="notif-item unread" onclick="showPage('stages');toggleNotif()">
+    <div class="notif-icon blue"><i class="fas fa-briefcase"></i></div>
+    <div class="notif-text"><p><strong>Nouveau stage PFE</strong> chez Vermeg — React Developer</p><span>Il y a 2 heures</span></div>
+  </div>
+  <div class="notif-item unread" onclick="showPage('stages');toggleNotif()">
+    <div class="notif-icon green"><i class="fas fa-check-circle"></i></div>
+    <div class="notif-text"><p>Votre candidature chez <strong>Sofrecom</strong> est en cours de traitement</p><span>Il y a 5 heures</span></div>
+  </div>
+  <div class="notif-item unread" onclick="showPage('pfe');toggleNotif()">
+    <div class="notif-icon orange"><i class="fas fa-lightbulb"></i></div>
+    <div class="notif-text"><p>Nouvelle idée PFE ajoutée : <strong>IA & Santé</strong></p><span>Hier</span></div>
+  </div>
+  <div class="notif-item" onclick="showPage('companies');toggleNotif()">
+    <div class="notif-icon blue"><i class="fas fa-building"></i></div>
+    <div class="notif-text"><p><strong>Telnet Holding</strong> recrute pour des stages été 2025</p><span>Il y a 2 jours</span></div>
+  </div>
+  <div style="padding:10px 16px;">
+    <button class="btn btn-ghost" style="width:100%;justify-content:center;font-size:13px;" onclick="toggleNotif()">Tout marquer comme lu</button>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: HOME -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> La plateforme #1 des étudiants tunisiens</div>
+      <h1>Trouve ton <span>Stage</span> ou ton <span>PFE</span> idéal</h1>
+      <p>Des milliers d'offres de stages, d'idées PFE et de ressources pour lancer ta carrière en Tunisie</p>
+      <div class="hero-search">
+        <i class="fas fa-search" style="color:rgba(255,255,255,0.5);font-size:16px;padding-left:8px;"></i>
+        <input type="text" id="heroSearch" placeholder="Poste, société, technologie..." onkeyup="heroSearchInput(this)">
+        <select id="heroTypeFilter">
+          <option value="">Tous types</option>
+          <option value="Stage été">Stage Été</option>
+          <option value="PFE">PFE</option>
+          <option value="Alternance">Alternance</option>
+        </select>
+        <select id="heroCityFilter" style="display:none;">
+          <option value="">Toutes villes</option>
+          <option>Tunis</option><option>Sfax</option><option>Sousse</option><option>Monastir</option><option>Bizerte</option>
+        </select>
+        <button class="btn-search" onclick="heroSearch()"><i class="fas fa-search"></i>Rechercher</button>
+      </div>
+      <div class="hero-tags">
+        <span class="hero-tag" onclick="filterByTag('React')">React</span>
+        <span class="hero-tag" onclick="filterByTag('Spring Boot')">Spring Boot</span>
+        <span class="hero-tag" onclick="filterByTag('Node.js')">Node.js</span>
+        <span class="hero-tag" onclick="filterByTag('Angular')">Angular</span>
+        <span class="hero-tag" onclick="filterByTag('Python')">Python</span>
+        <span class="hero-tag" onclick="filterByTag('DevOps')">DevOps</span>
+        <span class="hero-tag" onclick="filterByTag('Mobile')">Mobile</span>
+        <span class="hero-tag" onclick="filterByTag('IA')">IA / ML</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num" id="cntStages">0</span><span class="lbl">Offres de stages</span></div>
+      <div class="hero-stat"><span class="num" id="cntCompanies">0</span><span class="lbl">Sociétés IT</span></div>
+      <div class="hero-stat"><span class="num" id="cntPFE">0</span><span class="lbl">Idées PFE</span></div>
+      <div class="hero-stat"><span class="num" id="cntCV">0</span><span class="lbl">Templates CV</span></div>
+    </div>
+  </section>
+
+  <!-- FREE STAGES HIGHLIGHT -->
+  <section class="section" style="background:linear-gradient(135deg,#064e3b,#065f46,#0f766e);padding:60px 24px;">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:4px 14px;font-size:12px;color:#6ee7b7;font-weight:600;margin-bottom:10px;">
+            <i class="fas fa-graduation-cap"></i> Exclusif Étudiants
+          </div>
+          <h2 style="font-size:24px;color:#fff;margin-bottom:4px;">Stages Gratuits pour Étudiants</h2>
+          <p style="font-size:14px;color:#6ee7b7;">Postule sans frais — réservés aux universitaires tunisiens 🇹🇳</p>
+        </div>
+        <a class="view-all" onclick="activateFreeFilter()" style="color:#34d399;background:rgba(255,255,255,.1);padding:8px 16px;border-radius:var(--r-sm);border:1px solid rgba(255,255,255,.2);">
+          Voir tous les gratuits <i class="fas fa-arrow-right" style="font-size:12px;"></i>
+        </a>
+      </div>
+      <div class="cards-grid" id="homeFreeStagesGrid"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section-waves">
+    <div class="container">
+      <div class="section-header" style="text-align:center;">
+        <h2 style="font-size:32px;">Tout ce dont tu as besoin</h2>
+        <p>Une plateforme complète pour réussir ton parcours étudiant et professionnel</p>
+      </div>
+      <div class="cards-grid-4">
+        <div class="feature-card" onclick="showPage('stages')">
+          <div class="feature-icon blue"><i class="fas fa-briefcase"></i></div>
+          <h3>Offres de Stages</h3>
+          <p>Stages été, PFE, alternance filtrés par ville et technologie</p>
+        </div>
+        <div class="feature-card" onclick="showPage('pfe')">
+          <div class="feature-icon teal"><i class="fas fa-lightbulb"></i></div>
+          <h3>Idées PFE</h3>
+          <p>+200 sujets classés par niveau, catégorie et techno</p>
+        </div>
+        <div class="feature-card" onclick="showPage('companies')">
+          <div class="feature-icon green"><i class="fas fa-building"></i></div>
+          <h3>Annuaire Sociétés</h3>
+          <p>Toutes les sociétés IT en Tunisie avec contacts et avis</p>
+        </div>
+        <div class="feature-card" onclick="showPage('cv')">
+          <div class="feature-icon purple"><i class="fas fa-file-alt"></i></div>
+          <h3>Templates CV</h3>
+          <p>Modèles modernes téléchargeables avec conseils de rédaction</p>
+        </div>
+        <div class="feature-card" onclick="showPage('reports')">
+          <div class="feature-icon orange"><i class="fas fa-file-pdf"></i></div>
+          <h3>Rapports PFE</h3>
+          <p>Exemples de rapports par spécialité en téléchargement</p>
+        </div>
+        <div class="feature-card" onclick="openAuth()">
+          <div class="feature-icon gold"><i class="fas fa-star"></i></div>
+          <h3>Profil Étudiant</h3>
+          <p>Suivez vos candidatures, favoris et recommandations</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST STAGES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title-row">
+        <div>
+          <h2>Stages récents</h2>
+          <p style="font-size:14px;color:var(--text3);">Mis à jour aujourd'hui</p>
+        </div>
+        <a class="view-all" onclick="showPage('stages')">Voir tout <i class="fas fa-arrow-right" style="font-size:12px;"></i></a>
+      </div>
+      <div class="cards-grid" id="homeStagesGrid"></div>
+    </div>
+  </section>
+
+  <!-- PFE IDEAS PREVIEW -->
+  <div style="background:var(--surface2);">
+    <section class="section">
+      <div class="container">
+        <div class="section-title-row">
+          <div>
+            <h2>Idées PFE populaires</h2>
+            <p style="font-size:14px;color:var(--text3);">Sujets tendance cette semaine</p>
+          </div>
+          <a class="view-all" onclick="showPage('pfe')">Voir tout <i class="fas fa-arrow-right" style="font-size:12px;"></i></a>
+        </div>
+        <div class="cards-grid" id="homePFEGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- COMPANIES PREVIEW -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title-row">
+        <div>
+          <h2>Sociétés qui recrutent</h2>
+          <p style="font-size:14px;color:var(--text3);">Top sociétés IT en Tunisie</p>
+        </div>
+        <a class="view-all" onclick="showPage('companies')">Voir tout <i class="fas fa-arrow-right" style="font-size:12px;"></i></a>
+      </div>
+      <div class="cards-grid" id="homeCompaniesGrid"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <div style="background:var(--surface2);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header" style="text-align:center;">
+          <h2>Témoignages étudiants</h2>
+          <p>Ce qu'ils disent de TunStage</p>
+        </div>
+        <div class="cards-grid">
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">AH</div>
+              <div class="review-meta">
+                <h4>Ahmed Hamdi</h4>
+                <span>Étudiant INSAT — <span class="stars">★★★★★</span></span>
+              </div>
+            </div>
+            <p class="review-text">"J'ai trouvé mon stage PFE chez Vermeg en moins de 2 semaines grâce à TunStage. Les filtres par technologie sont vraiment efficaces !"</p>
+          </div>
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar" style="background:rgba(16,185,129,0.1);color:var(--success);">SB</div>
+              <div class="review-meta">
+                <h4>Salma Ben Ali</h4>
+                <span>Étudiante ESPRIT — <span class="stars">★★★★★</span></span>
+              </div>
+            </div>
+            <p class="review-text">"Les idées PFE m'ont aidée à choisir un sujet innovant en IA. Le template CV professionnel m'a permis de me démarquer !"</p>
+          </div>
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar" style="background:rgba(139,92,246,0.1);color:#7c3aed;">MK</div>
+              <div class="review-meta">
+                <h4>Mohamed Khelil</h4>
+                <span>Étudiant FST — <span class="stars">★★★★☆</span></span>
+              </div>
+            </div>
+            <p class="review-text">"L'annuaire des sociétés est très complet. J'ai pu contacter directement les RH et décrocher un stage alternance chez Telnet."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: STAGES -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-stages">
+  <div class="container" style="padding-top:32px;padding-bottom:40px;">
+    <div class="section-header">
+      <h2 style="font-size:26px;">Offres de Stages & PFE</h2>
+      <p>Trouvez le stage idéal parmi nos offres mises à jour quotidiennement</p>
+    </div>
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label>Recherche</label>
+        <input type="text" id="stageSearch" placeholder="Poste, société, techno..." oninput="filterStages()">
+      </div>
+      <div class="filter-group">
+        <label>Type</label>
+        <select id="stageType" onchange="filterStages()">
+          <option value="">Tous</option>
+          <option>Stage été</option><option>PFE</option><option>Alternance</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Ville</label>
+        <select id="stageCity" onchange="filterStages()">
+          <option value="">Toutes villes</option>
+          <option>Tunis</option><option>Sfax</option><option>Sousse</option><option>Monastir</option><option>Bizerte</option><option>Ariana</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Domaine</label>
+        <select id="stageDomain" onchange="filterStages()">
+          <option value="">Tous domaines</option>
+          <option>Développement Web</option><option>Mobile</option><option>DevOps</option>
+          <option>IA / Data Science</option><option>Cybersécurité</option><option>Embarqué</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Technologie</label>
+        <select id="stageTech" onchange="filterStages()">
+          <option value="">Toutes</option>
+          <option>React</option><option>Angular</option><option>Vue.js</option>
+          <option>Spring Boot</option><option>Node.js</option><option>Python</option>
+          <option>Flutter</option><option>Docker</option><option>Kubernetes</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="free-toggle" id="freeToggleBtn" onclick="toggleFreeFilter()" title="Afficher uniquement les stages gratuits pour étudiants">
+          <span class="toggle-dot"><i class="fas fa-graduation-cap" style="font-size:9px;"></i></span>
+          🎓 Gratuit Étudiant
+        </button>
+        <button class="btn btn-primary" onclick="filterStages()"><i class="fas fa-search"></i> Filtrer</button>
+        <button class="btn btn-ghost" onclick="clearStageFilters()"><i class="fas fa-times"></i></button>
+      </div>
+    </div>
+    <div id="freeStageBanner" class="free-section-banner">
+      <div class="free-banner-text">
+        <h3>🎓 Stages 100% Gratuits pour Étudiants</h3>
+        <p>Ces offres sont accessibles sans frais — postulez directement avec votre email universitaire.</p>
+      </div>
+      <div class="free-count-pill">
+        <span class="big" id="freeCountNum">0</span>
+        <span class="sm">stages gratuits</span>
+      </div>
+      <button class="free-banner-btn" onclick="toggleFreeFilter()">
+        <i class="fas fa-filter"></i> Voir uniquement les gratuits
+      </button>
+    </div>
+    <div id="stagesCount" class="results-count"></div>
+    <div class="cards-grid" id="stagesGrid"></div>
+    <div class="pagination" id="stagesPagination"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: PFE IDEAS -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-pfe">
+  <div class="container" style="padding-top:32px;padding-bottom:40px;">
+    <div class="section-header">
+      <h2 style="font-size:26px;">Idées de Projets de Fin d'Études</h2>
+      <p>+200 sujets PFE innovants classés par catégorie et difficulté</p>
+    </div>
+    <div style="margin-bottom:20px;">
+      <input type="text" id="pfeSearch" placeholder="Rechercher une idée PFE..." oninput="filterPFE()"
+        style="width:100%;padding:12px 16px;border-radius:var(--r-lg);border:1px solid var(--border2);background:var(--surface);color:var(--text);font-family:var(--font-body);font-size:15px;outline:none;">
+    </div>
+    <div style="margin-bottom:20px;">
+      <div class="tag-cloud" id="pfeCategoryCloud"></div>
+    </div>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Catégories</div>
+        <div id="pfeSidebarCats"></div>
+        <hr class="divider">
+        <div class="sidebar-title">Difficulté</div>
+        <div id="pfeSidebarDiff"></div>
+      </aside>
+      <div>
+        <div id="pfeCount" class="results-count"></div>
+        <div class="cards-grid" id="pfeGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: COMPANIES -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-companies">
+  <div class="container" style="padding-top:32px;padding-bottom:40px;">
+    <div class="section-header">
+      <h2 style="font-size:26px;">Annuaire Sociétés IT en Tunisie</h2>
+      <p>Trouvez les contacts, avis et offres des meilleures sociétés tech tunisiennes</p>
+    </div>
+    <div class="filters-bar" style="margin-bottom:24px;">
+      <div class="filter-group">
+        <label>Recherche société</label>
+        <input type="text" id="coSearch" placeholder="Nom de la société..." oninput="filterCompanies()">
+      </div>
+      <div class="filter-group">
+        <label>Ville</label>
+        <select id="coCity" onchange="filterCompanies()">
+          <option value="">Toutes villes</option>
+          <option>Tunis</option><option>Sfax</option><option>Sousse</option><option>Ariana</option><option>Ben Arous</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Secteur</label>
+        <select id="coSector" onchange="filterCompanies()">
+          <option value="">Tous secteurs</option>
+          <option>Fintech</option><option>Telecom</option><option>Conseil IT</option>
+          <option>Éditeur logiciel</option><option>E-commerce</option><option>Offshore</option>
+        </select>
+      </div>
+    </div>
+    <div id="coCount" class="results-count"></div>
+    <div class="cards-grid-2" id="companiesGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: CV TEMPLATES -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-cv">
+  <div class="container" style="padding-top:32px;padding-bottom:40px;">
+    <div class="section-header">
+      <h2 style="font-size:26px;">Templates CV Professionnels</h2>
+      <p>Des modèles modernes conçus pour décrocher des entretiens dans les meilleures sociétés IT</p>
+    </div>
+    <div class="cards-grid" id="cvGrid"></div>
+    <div class="divider"></div>
+    <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">💡 Conseils pour un CV parfait</h3>
+    <div class="cards-grid-4">
+      <div class="feature-card"><div class="feature-icon blue"><i class="fas fa-bullseye"></i></div><h3>Sois concis</h3><p>1 page maximum pour les juniors. Les recruteurs lisent 10 secondes.</p></div>
+      <div class="feature-card"><div class="feature-icon green"><i class="fas fa-code"></i></div><h3>Montre tes projets</h3><p>Inclus des liens GitHub, portfolio et décris les technologies utilisées.</p></div>
+      <div class="feature-card"><div class="feature-icon purple"><i class="fas fa-chart-bar"></i></div><h3>Quantifie tes résultats</h3><p>"Réduction du temps de chargement de 40%" > "Amélioré les performances"</p></div>
+      <div class="feature-card"><div class="feature-icon orange"><i class="fas fa-spell-check"></i></div><h3>Zéro faute</h3><p>Relis ton CV 3 fois et fais-le relire par quelqu'un d'autre avant d'envoyer.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: REPORTS -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-reports">
+  <div class="container" style="padding-top:32px;padding-bottom:40px;">
+    <div class="section-header">
+      <h2 style="font-size:26px;">Exemples de Rapports PFE</h2>
+      <p>Inspirez-vous de rapports validés pour structurer votre mémoire de fin d'études</p>
+    </div>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">Spécialité</div>
+        <div id="reportSidebar"></div>
+      </aside>
+      <div>
+        <div style="margin-bottom:20px;">
+          <input type="text" id="reportSearch" placeholder="Rechercher un rapport..." oninput="filterReports()"
+            style="width:100%;padding:10px 14px;border-radius:var(--r-sm);border:1px solid var(--border2);background:var(--surface);color:var(--text);font-family:var(--font-body);font-size:14px;outline:none;">
+        </div>
+        <div id="reportsGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: CONTACT -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="container" style="padding-top:40px;padding-bottom:60px;">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Contactez-nous</h2>
+        <p>Une question, une suggestion ou une offre à publier ? Nous sommes là pour vous aider.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-item-text"><h4>Email</h4><p>contact@tunstage.tn</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" style="background:rgba(16,185,129,0.1);color:var(--success);"><i class="fab fa-whatsapp"></i></div>
+          <div class="contact-item-text"><h4>WhatsApp</h4><p>+216 71 000 000</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" style="background:rgba(139,92,246,0.1);color:#7c3aed;"><i class="fab fa-linkedin"></i></div>
+          <div class="contact-item-text"><h4>LinkedIn</h4><p>linkedin.com/company/tunstage</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" style="background:rgba(249,115,22,0.1);color:#ea580c;"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-item-text"><h4>Adresse</h4><p>Lac 1, Tunis, Tunisie</p></div>
+        </div>
+        <hr class="divider">
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">FAQ Rapide</h3>
+        <div id="faqContainer"></div>
+      </div>
+      <div class="contact-form-card">
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:6px;">Envoyer un message</h3>
+        <p style="font-size:14px;color:var(--text3);margin-bottom:20px;">Nous répondons sous 24h ouvrables</p>
+        <div class="form-row">
+          <div class="form-group"><label>Prénom</label><input type="text" placeholder="Ahmed"></div>
+          <div class="form-group"><label>Nom</label><input type="text" placeholder="Ben Ali"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="ahmed@example.com"></div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <select>
+            <option>Question générale</option>
+            <option>Publier une offre de stage</option>
+            <option>Signaler un problème</option>
+            <option>Partenariat</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Votre message..."></textarea></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;" onclick="sendContact()">
+          <i class="fas fa-paper-plane"></i> Envoyer le message
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: PROFILE -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-profile">
+  <div class="container" style="padding-top:32px;padding-bottom:60px;max-width:900px;">
+    <div class="profile-card">
+      <div class="profile-banner"></div>
+      <div class="profile-avatar" id="profileAvatar">SA</div>
+      <div class="profile-info">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 id="profileName">Salma Azzabi</h2>
+            <p id="profileTitle">Étudiante ingénieure — INSAT Tunis · Génie Logiciel</p>
+            <div class="profile-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Tunis, Tunisie</span>
+              <span><i class="fas fa-graduation-cap"></i> 4ème année</span>
+              <span><i class="fas fa-calendar"></i> Membre depuis 2024</span>
+            </div>
+          </div>
+          <button class="btn btn-outline" onclick="showToast('Mode édition activé','info')"><i class="fas fa-edit"></i> Modifier</button>
+        </div>
+      </div>
+      <div class="profile-tabs">
+        <button class="profile-tab active" onclick="switchProfileTab(this,'favoris')">Favoris</button>
+        <button class="profile-tab" onclick="switchProfileTab(this,'candidatures')">Candidatures</button>
+        <button class="profile-tab" onclick="switchProfileTab(this,'pfe-saved')">PFE sauvegardés</button>
+        <button class="profile-tab" id="profileFreeTab" onclick="switchProfileTab(this,'free-stages')" style="color:var(--success);">🎓 Stages Gratuits</button>
+      </div>
+    </div>
+    <div id="profileTabContent"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: ADMIN DASHBOARD -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-admin">
+  <div class="container" style="padding-top:32px;padding-bottom:60px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2 style="font-size:26px;">Dashboard Administrateur</h2>
+        <p style="font-size:14px;color:var(--text3);">Gestion de la plateforme TunStage</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="showToast('Nouveau stage ajouté !','success')"><i class="fas fa-plus"></i> Ajouter stage</button>
+        <button class="btn btn-ghost" onclick="showToast('Rapport exporté','info')"><i class="fas fa-download"></i> Exporter</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="cards-grid-4" style="margin-bottom:28px;">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fas fa-briefcase"></i></div>
+        <div class="stat-body">
+          <div class="stat-num">248</div>
+          <div class="stat-label">Offres actives</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +12% ce mois</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fas fa-users"></i></div>
+        <div class="stat-body">
+          <div class="stat-num">4,821</div>
+          <div class="stat-label">Étudiants inscrits</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +8% ce mois</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="fas fa-paper-plane"></i></div>
+        <div class="stat-body">
+          <div class="stat-num">1,307</div>
+          <div class="stat-label">Candidatures</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +23% ce mois</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="fas fa-building"></i></div>
+        <div class="stat-body">
+          <div class="stat-num">87</div>
+          <div class="stat-label">Sociétés partenaires</div>
+          <div class="stat-change down"><i class="fas fa-arrow-down"></i> -2 ce mois</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;" class="admin-charts">
+      <!-- CHART -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:4px;">Candidatures par mois</h3>
+        <p style="font-size:12px;color:var(--text3);margin-bottom:16px;">6 derniers mois</p>
+        <div class="chart-bar-wrap" id="adminChart">
+          <div class="chart-bar-col"><div class="chart-bar" style="height:40%"></div><span class="chart-bar-label">Jan</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:55%"></div><span class="chart-bar-label">Fév</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:45%"></div><span class="chart-bar-label">Mar</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:70%"></div><span class="chart-bar-label">Avr</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:85%"></div><span class="chart-bar-label">Mai</span></div>
+          <div class="chart-bar-col"><div class="chart-bar" style="height:95%;background:var(--accent);"></div><span class="chart-bar-label">Jun</span></div>
+        </div>
+      </div>
+      <!-- TECH REPARTITION -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;">Techno les plus demandées</h3>
+        <div id="techBars"></div>
+      </div>
+    </div>
+
+    <!-- TABS ADMIN -->
+    <div class="tabs" style="margin-bottom:24px;">
+      <button class="tab active" onclick="switchAdminTab(this,'admin-stages')">Stages</button>
+      <button class="tab" onclick="switchAdminTab(this,'admin-users')">Utilisateurs</button>
+      <button class="tab" onclick="switchAdminTab(this,'admin-pending')">En attente</button>
+    </div>
+
+    <!-- ADMIN STAGES TABLE -->
+    <div id="admin-stages">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Titre du Stage</th><th>Société</th><th>Ville</th><th>Type</th><th>Candidatures</th><th>Statut</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminStagesTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADMIN USERS TABLE -->
+    <div id="admin-users" style="display:none">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Nom</th><th>Email</th><th>École</th><th>Candidatures</th><th>Statut</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminUsersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PENDING -->
+    <div id="admin-pending" style="display:none">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Contenu</th><th>Soumis par</th><th>Type</th><th>Date</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminPendingTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- AUTH MODAL -->
+<!-- ══════════════════════════════════════════ -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="authTitle">Bienvenue sur TunStage</h2>
+      <button class="modal-close" onclick="closeAuth()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button class="tab active" id="loginTab" onclick="switchAuthTab('login')">Connexion</button>
+        <button class="tab" id="registerTab" onclick="switchAuthTab('register')">Inscription</button>
+      </div>
+      <!-- LOGIN -->
+      <div id="loginForm">
+        <div class="form-group"><label>Email universitaire</label><input type="email" placeholder="ahmed@etudiant.insat.tn"></div>
+        <div class="form-group"><label>Mot de passe</label><input type="password" placeholder="••••••••"></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;" onclick="doLogin()">
+          <i class="fas fa-sign-in-alt"></i> Se connecter
+        </button>
+        <p class="form-footer"><a href="#">Mot de passe oublié ?</a></p>
+      </div>
+      <!-- REGISTER -->
+      <div id="registerForm" style="display:none">
+        <div class="form-row">
+          <div class="form-group"><label>Prénom</label><input type="text" id="regPrenom" placeholder="Ahmed"></div>
+          <div class="form-group"><label>Nom</label><input type="text" id="regNom" placeholder="Ben Ali"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="ahmed@etudiant.tn"></div>
+        <div class="form-group">
+          <label>École / Université</label>
+          <select id="regEcole">
+            <option>INSAT</option><option>ESPRIT</option><option>ENSI</option><option>FST</option><option>ISET</option><option>SUP'COM</option><option>Autre</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Niveau</label>
+            <select id="regLevel"><option>Licence 1</option><option>Licence 2</option><option>Licence 3</option><option>Master 1</option><option>Master 2</option><option>Ingénieur 4</option><option>Ingénieur 5</option></select>
+          </div>
+          <div class="form-group"><label>Spécialité</label>
+            <select id="regSpec"><option>Génie Logiciel</option><option>Réseaux</option><option>IA</option><option>Cybersécurité</option><option>Embarqué</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Mot de passe</label><input type="password" placeholder="••••••••"></div>
+
+        <!-- Student Option -->
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;">Statut</label>
+          <div class="student-option-box selected" id="studentOptionBox" onclick="toggleStudentOption()">
+            <div class="sopt-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="sopt-text">
+              <h4>Je suis étudiant(e) 🎓</h4>
+              <p>Accès 100% gratuit aux stages étudiants + toutes les ressources</p>
+            </div>
+            <div class="student-option-check"><i class="fas fa-check"></i></div>
+          </div>
+          <div id="studentFreePerksPreview" style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:var(--r-sm);padding:10px 14px;font-size:12px;color:var(--success);display:flex;flex-wrap:wrap;gap:8px;">
+            <span><i class="fas fa-check-circle"></i> Stages gratuits débloqués</span>
+            <span><i class="fas fa-check-circle"></i> Templates CV gratuits</span>
+            <span><i class="fas fa-check-circle"></i> Rapports PFE gratuits</span>
+            <span><i class="fas fa-check-circle"></i> Espace étudiant exclusif</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;" onclick="doRegister()">
+          <i class="fas fa-user-plus"></i> Créer mon compte
+        </button>
+        <p class="form-footer" style="font-size:12px;color:var(--text4);">
+          En vous inscrivant vous acceptez nos <a href="#">conditions d'utilisation</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLY MODAL -->
+<div class="modal-overlay" id="applyModal">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-header">
+      <h2>Postuler au stage</h2>
+      <button class="modal-close" onclick="document.getElementById('applyModal').classList.remove('open')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p id="applyJobTitle" style="font-size:15px;font-weight:600;margin-bottom:16px;color:var(--primary);"></p>
+      <div class="form-group"><label>Lettre de motivation</label><textarea rows="4" placeholder="Bonjour, je suis étudiant en..."></textarea></div>
+      <div class="form-group">
+        <label>CV (PDF)</label>
+        <div style="border:2px dashed var(--border2);border-radius:var(--r-sm);padding:20px;text-align:center;cursor:pointer;color:var(--text3);font-size:14px;background:var(--surface2);">
+          <i class="fas fa-cloud-upload-alt" style="font-size:24px;display:block;margin-bottom:8px;color:var(--primary);"></i>
+          Glisser votre CV ici ou <span style="color:var(--primary);font-weight:600;">parcourir</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;" onclick="submitApplication()">
+        <i class="fas fa-paper-plane"></i> Envoyer ma candidature
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- PAGE: FREE STAGES (STUDENT PORTAL) -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" id="page-free-stages">
+  <div class="container" style="padding-top:32px;padding-bottom:60px;">
+
+    <!-- HERO BANNER -->
+    <div class="student-portal-hero">
+      <div class="student-portal-hero-inner">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 14px;font-size:12px;color:#6ee7b7;font-weight:600;margin-bottom:14px;">
+            <i class="fas fa-graduation-cap"></i> Portail Exclusif Étudiants
+          </div>
+          <h2>Stages 100% Gratuits pour Étudiants 🎓</h2>
+          <p>Toutes ces offres sont réservées aux universitaires tunisiens — pas de frais, postulez directement avec votre email universitaire.</p>
+          <div class="student-portal-stats">
+            <div class="student-portal-stat">
+              <span class="big" id="freeStagesCountBig">0</span>
+              <span class="sm">Stages gratuits</span>
+            </div>
+            <div class="student-portal-stat">
+              <span class="big">100%</span>
+              <span class="sm">Gratuit</span>
+            </div>
+            <div class="student-portal-stat">
+              <span class="big">🇹🇳</span>
+              <span class="sm">Étudiants tunisiens</span>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative;z-index:1;">
+          <button id="freeLoginCTA" class="free-banner-btn" onclick="openAuth()" style="display:none;">
+            <i class="fas fa-sign-in-alt"></i> Connectez-vous pour postuler
+          </button>
+          <div id="freeStudentWelcome" style="display:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:var(--r-lg);padding:16px 20px;text-align:center;min-width:180px;">
+            <i class="fas fa-check-circle" style="color:#34d399;font-size:24px;display:block;margin-bottom:6px;"></i>
+            <div style="color:#fff;font-size:13px;font-weight:700;" id="freeWelcomeName">Bienvenue !</div>
+            <div style="color:#6ee7b7;font-size:12px;margin-top:3px;">Accès étudiant activé</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT PERKS -->
+    <div class="section-title-row" style="margin-bottom:16px;">
+      <h2 style="font-size:20px;">✨ Vos avantages en tant qu'étudiant</h2>
+    </div>
+    <div class="student-perks-grid" style="margin-bottom:36px;">
+      <div class="student-perk-card" onclick="showPage('free-stages')">
+        <div class="perk-icon green"><i class="fas fa-briefcase"></i></div>
+        <h4>Stages gratuits</h4>
+        <p>Postulez à des offres sélectionnées sans aucun frais ni abonnement.</p>
+        <span class="perk-tag free"><i class="fas fa-graduation-cap"></i> 100% gratuit</span>
+      </div>
+      <div class="student-perk-card" onclick="showPage('cv')">
+        <div class="perk-icon blue"><i class="fas fa-file-alt"></i></div>
+        <h4>Templates CV gratuits</h4>
+        <p>Tous les modèles CV professionnels sont téléchargeables gratuitement.</p>
+        <span class="perk-tag free"><i class="fas fa-graduation-cap"></i> 100% gratuit</span>
+      </div>
+      <div class="student-perk-card" onclick="showPage('reports')">
+        <div class="perk-icon purple"><i class="fas fa-file-pdf"></i></div>
+        <h4>Rapports PFE</h4>
+        <p>Accédez à tous les exemples de rapports PFE pour vous inspirer.</p>
+        <span class="perk-tag free"><i class="fas fa-graduation-cap"></i> 100% gratuit</span>
+      </div>
+      <div class="student-perk-card" onclick="showPage('pfe')">
+        <div class="perk-icon orange"><i class="fas fa-lightbulb"></i></div>
+        <h4>Idées PFE exclusives</h4>
+        <p>Découvrez +200 sujets PFE triés par niveau, catégorie et techno.</p>
+        <span class="perk-tag new"><i class="fas fa-star"></i> Nouveau</span>
+      </div>
+    </div>
+
+    <!-- FREE STAGES FILTER -->
+    <div class="section-title-row" style="margin-bottom:20px;">
+      <div>
+        <h2 style="font-size:20px;">Offres Gratuites disponibles</h2>
+        <p style="font-size:14px;color:var(--text3);">Mis à jour quotidiennement · Réservé aux étudiants</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <select id="freeStageType" onchange="renderFreeStagesPage()" style="padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;">
+          <option value="">Tous types</option>
+          <option>PFE</option><option>Stage été</option><option>Alternance</option>
+        </select>
+        <select id="freeStageCity" onchange="renderFreeStagesPage()" style="padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;">
+          <option value="">Toutes villes</option>
+          <option>Tunis</option><option>Sfax</option><option>Sousse</option><option>Ariana</option><option>Bizerte</option>
+        </select>
+        <select id="freeStageDomain" onchange="renderFreeStagesPage()" style="padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--border2);background:var(--surface2);color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;">
+          <option value="">Tous domaines</option>
+          <option>Développement Web</option><option>Mobile</option><option>DevOps</option>
+          <option>IA / Data Science</option><option>Cybersécurité</option><option>Embarqué</option>
+        </select>
+      </div>
+    </div>
+    <div id="freeStagesPageCount" class="results-count" style="margin-bottom:20px;"></div>
+    <div class="cards-grid" id="freeStagesPageGrid"></div>
+
+    <!-- NOT LOGGED IN CTA -->
+    <div id="freeStagesLoginPrompt" style="display:none;margin-top:32px;">
+      <div style="background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(6,182,212,0.08));border:1.5px dashed rgba(16,185,129,0.4);border-radius:var(--r-xl);padding:40px;text-align:center;">
+        <i class="fas fa-graduation-cap" style="font-size:40px;color:var(--success);margin-bottom:16px;display:block;"></i>
+        <h3 style="font-size:20px;margin-bottom:8px;">Connectez-vous pour postuler gratuitement</h3>
+        <p style="color:var(--text3);margin-bottom:24px;">Créez votre compte étudiant en 30 secondes — c'est 100% gratuit.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="openAuth()" style="padding:11px 28px;">
+            <i class="fas fa-sign-in-alt"></i> Connexion / Inscription gratuite
+          </button>
+          <button class="btn btn-outline" onclick="showPage('stages')" style="padding:11px 28px;">
+            <i class="fas fa-briefcase"></i> Voir toutes les offres
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3><i class="fas fa-graduation-cap"></i> TunStage.</h3>
+      <p>La plateforme de référence pour les étudiants tunisiens à la recherche de stages, PFE et ressources pour lancer leur carrière tech.</p>
+      <div class="social-links" style="margin-top:16px;">
+        <a class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a onclick="showPage('stages')">Offres de stages</a>
+      <a onclick="showPage('pfe')">Idées PFE</a>
+      <a onclick="showPage('companies')">Annuaire sociétés</a>
+      <a onclick="showPage('cv')">Templates CV</a>
+      <a onclick="showPage('reports')">Rapports PFE</a>
+    </div>
+    <div class="footer-col">
+      <h4>Ressources</h4>
+      <a href="#">Guide entretien</a>
+      <a href="#">Comment rédiger un CV</a>
+      <a href="#">Portail étudiant</a>
+      <a href="#">Blog carrière</a>
+      <a onclick="showPage('contact')">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Légal</h4>
+      <a href="#">CGU</a>
+      <a href="#">Politique de confidentialité</a>
+      <a href="#">Cookies</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 TunStage — Tous droits réservés</span>
+    <span>Fait avec <i class="fas fa-heart" style="color:var(--danger);"></i> pour les étudiants tunisiens</span>
+  </div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════
+const stages = [
+  { id:1,  title:"Développeur React.js",           company:"Vermeg",             logo:"V",  city:"Tunis",  type:"PFE",       domain:"Développement Web",  techs:["React","TypeScript","Node.js"],         salary:"500-700 DT",  posted:"Il y a 2j",    description:"Développement d'une interface de gestion pour notre produit FinTech.",                             free:true,  featured:true  },
+  { id:2,  title:"Développeur Spring Boot",         company:"Telnet Holding",     logo:"T",  city:"Ariana", type:"Stage été", domain:"Développement Web",  techs:["Spring Boot","MySQL","Docker"],         salary:"400-600 DT",  posted:"Il y a 1j",    description:"Développement d'APIs REST pour notre plateforme télécom.",                                         free:false, featured:false },
+  { id:3,  title:"Data Scientist / ML Engineer",    company:"Sofrecom",           logo:"S",  city:"Tunis",  type:"PFE",       domain:"IA / Data Science",  techs:["Python","TensorFlow","Pandas"],         salary:"600-800 DT",  posted:"Il y a 3j",    description:"Modèles prédictifs pour l'analyse de comportements clients.",                                      free:true,  featured:true  },
+  { id:4,  title:"DevOps / Cloud Engineer",         company:"BH Bank",            logo:"B",  city:"Tunis",  type:"Stage été", domain:"DevOps",             techs:["Kubernetes","Docker","AWS"],            salary:"450-650 DT",  posted:"Il y a 4j",    description:"Automatisation des déploiements et gestion de l'infrastructure cloud.",                            free:false, featured:false },
+  { id:5,  title:"Développeur Flutter Mobile",      company:"Ooredoo",            logo:"O",  city:"Sousse", type:"Alternance",domain:"Mobile",             techs:["Flutter","Dart","Firebase"],            salary:"550-750 DT",  posted:"Il y a 5j",    description:"Application mobile pour les clients Ooredoo Tunisie.",                                             free:false, featured:false },
+  { id:6,  title:"Ingénieur Cybersécurité",         company:"Hexabyte",           logo:"H",  city:"Sfax",   type:"PFE",       domain:"Cybersécurité",      techs:["Kali Linux","Python","SIEM"],           salary:"500-700 DT",  posted:"Il y a 6j",    description:"Analyse et renforcement de la sécurité des infrastructures réseau.",                               free:true,  featured:false },
+  { id:7,  title:"Développeur Angular / .NET",      company:"Proxym",             logo:"P",  city:"Sousse", type:"PFE",       domain:"Développement Web",  techs:["Angular","C#",".NET Core"],             salary:"500-700 DT",  posted:"Il y a 1j",    description:"Développement d'une solution ERP pour le secteur industriel.",                                     free:true,  featured:false },
+  { id:8,  title:"Développeur Full Stack (Vue.js)", company:"Tunisie Telecom",    logo:"TT", city:"Tunis",  type:"Stage été", domain:"Développement Web",  techs:["Vue.js","Laravel","PostgreSQL"],        salary:"400-500 DT",  posted:"Il y a 7j",    description:"Portail client et espace self-care pour les abonnés.",                                             free:false, featured:false },
+  { id:9,  title:"Embedded Systems Engineer",       company:"STMicroelectronics", logo:"ST", city:"Tunis",  type:"PFE",       domain:"Embarqué",           techs:["C/C++","RTOS","ARM"],                   salary:"700-900 DT",  posted:"Il y a 2j",    description:"Développement firmware pour capteurs IoT industriels.",                                            free:true,  featured:true  },
+  { id:10, title:"NLP / AI Research Intern",        company:"InstaDeep",          logo:"ID", city:"Tunis",  type:"PFE",       domain:"IA / Data Science",  techs:["Python","PyTorch","NLP"],               salary:"800-1000 DT", posted:"Aujourd'hui",  description:"Recherche en traitement automatique du langage pour applications industrielles.",                   free:true,  featured:true  },
+  { id:11, title:"Stage React Native",              company:"Wevioo",             logo:"W",  city:"Ariana", type:"Stage été", domain:"Mobile",             techs:["React Native","Redux","REST API"],      salary:"350-450 DT",  posted:"Il y a 3j",    description:"Application mobile cross-platform pour clients retail.",                                           free:false, featured:false },
+  { id:12, title:"Ingénieur DevSecOps",             company:"CGI Tunisia",        logo:"C",  city:"Tunis",  type:"Alternance",domain:"DevOps",             techs:["Jenkins","GitLab CI","Terraform"],      salary:"600-800 DT",  posted:"Il y a 5j",    description:"Intégration des pratiques sécurité dans le pipeline CI/CD.",                                       free:false, featured:false },
+  { id:13, title:"Développeur Python / Django",     company:"Alten Tunisie",      logo:"A",  city:"Tunis",  type:"PFE",       domain:"Développement Web",  techs:["Python","Django","PostgreSQL"],         salary:"450-650 DT",  posted:"Il y a 2j",    description:"Développement d'une plateforme de gestion de ressources humaines.",                                free:true,  featured:false },
+  { id:14, title:"Ingénieur IA / Computer Vision",  company:"Talan Tunisie",      logo:"TL", city:"Tunis",  type:"PFE",       domain:"IA / Data Science",  techs:["Python","OpenCV","PyTorch","YOLO"],     salary:"700-900 DT",  posted:"Aujourd'hui",  description:"Système de vision par ordinateur pour le contrôle qualité industriel.",                            free:true,  featured:true  },
+  { id:15, title:"Développeur Blockchain",          company:"Digit'All",          logo:"D",  city:"Sousse", type:"PFE",       domain:"Développement Web",  techs:["Solidity","Ethereum","React","Web3.js"],salary:"600-800 DT",  posted:"Il y a 1j",    description:"Smart contracts pour une plateforme de tokenisation d'actifs.",                                    free:true,  featured:false },
+  { id:16, title:"Stage Data Engineering",          company:"Sofrecom",           logo:"S",  city:"Tunis",  type:"Stage été", domain:"IA / Data Science",  techs:["Python","Spark","Kafka","Hadoop"],      salary:"500-700 DT",  posted:"Il y a 3j",    description:"Construction de pipelines de données pour l'analyse Big Data.",                                   free:false, featured:false },
+  { id:17, title:"Ingénieur Systèmes Embarqués",    company:"Aptiv",              logo:"AP", city:"Bizerte",type:"PFE",       domain:"Embarqué",           techs:["C","C++","AUTOSAR","CAN Bus"],          salary:"700-900 DT",  posted:"Il y a 4j",    description:"Développement de logiciels embarqués pour systèmes automobiles.",                                 free:false, featured:false },
+  { id:18, title:"Développeur iOS / Swift",         company:"Vermeg",             logo:"V",  city:"Tunis",  type:"Alternance",domain:"Mobile",             techs:["Swift","SwiftUI","Xcode","Firebase"],   salary:"600-800 DT",  posted:"Il y a 2j",    description:"Application mobile iOS pour la gestion de portefeuilles financiers.",                             free:false, featured:false },
+];
+
+const pfeIdeas = [
+  { id:1, title:"Système de détection de fraude bancaire par Machine Learning", category:"IA / Data Science", difficulty:"hard", techs:["Python","Scikit-learn","XGBoost","Kafka"], description:"Détection en temps réel de transactions frauduleuses en utilisant des algorithmes d'apprentissage automatique et de streaming de données.", saved:false },
+  { id:2, title:"Plateforme de e-learning adaptative avec IA", category:"Education Tech", difficulty:"hard", techs:["React","Node.js","TensorFlow","MongoDB"], description:"Système d'apprentissage personnalisé qui adapte le contenu selon le profil et les performances de chaque étudiant.", saved:false },
+  { id:3, title:"Application mobile de télémédecine", category:"Santé Numérique", difficulty:"medium", techs:["Flutter","Firebase","WebRTC","Spring Boot"], description:"Consultation médicale à distance avec gestion des ordonnances et dossier patient électronique.", saved:false },
+  { id:4, title:"Système de gestion intelligente de flotte IoT", category:"IoT / Embarqué", difficulty:"hard", techs:["C++","MQTT","Node.js","React","PostgreSQL"], description:"Suivi GPS en temps réel, maintenance prédictive et optimisation des itinéraires pour flottes de véhicules.", saved:false },
+  { id:5, title:"Plateforme Blockchain pour la traçabilité alimentaire", category:"Blockchain", difficulty:"hard", techs:["Ethereum","Solidity","React","IPFS"], description:"Traçabilité de la chaîne alimentaire de la ferme à l'assiette en utilisant la technologie blockchain.", saved:false },
+  { id:6, title:"Chatbot RH multilingue avec NLP", category:"IA / Data Science", difficulty:"medium", techs:["Python","Rasa","React","FastAPI"], description:"Assistant virtuel pour les ressources humaines gérant les demandes en arabe, français et anglais.", saved:false },
+  { id:7, title:"Système de supervision réseau avec alertes intelligentes", category:"Réseaux / Sécurité", difficulty:"medium", techs:["Python","Prometheus","Grafana","Ansible"], description:"Monitoring proactif d'infrastructure avec détection d'anomalies et réponse automatique aux incidents.", saved:false },
+  { id:8, title:"Application de réalité augmentée pour l'éducation", category:"Réalité Augmentée", difficulty:"hard", techs:["Unity","ARKit","C#","Firebase"], description:"Expérience d'apprentissage immersive avec modèles 3D interactifs pour les sciences et mathématiques.", saved:false },
+  { id:9, title:"Système de recommandation de produits e-commerce", category:"E-Commerce", difficulty:"medium", techs:["Python","Collaborative Filtering","Django","React"], description:"Moteur de recommandation personnalisé basé sur l'historique d'achats et les préférences utilisateur.", saved:false },
+  { id:10, title:"Plateforme de gestion documentaire avec OCR", category:"Développement Web", difficulty:"easy", techs:["React","Node.js","Tesseract OCR","Elasticsearch"], description:"GED avec reconnaissance automatique de documents, indexation et recherche full-text avancée.", saved:false },
+  { id:11, title:"Application de vote électronique sécurisée", category:"Cybersécurité", difficulty:"hard", techs:["Java","Spring Boot","Blockchain","Angular"], description:"Système de vote électronique avec garanties cryptographiques d'anonymat et de vérifiabilité.", saved:false },
+  { id:12, title:"Dashboard analytique pour réseaux sociaux", category:"Data Science", difficulty:"easy", techs:["Python","Power BI","Twitter API","MongoDB"], description:"Analyse de sentiment et visualisation des tendances pour les marques tunisiennes sur les réseaux sociaux.", saved:false },
+  { id:13, title:"Plateforme de télétravail intelligent avec IA", category:"Développement Web", difficulty:"medium", techs:["React","Node.js","WebRTC","TensorFlow"], description:"Espace de travail collaboratif avec détection de productivité et gestion de projets distribuée.", saved:false },
+  { id:14, title:"Système de maintenance prédictive pour machines industrielles", category:"IoT / Embarqué", difficulty:"hard", techs:["Python","MQTT","InfluxDB","Grafana","TensorFlow"], description:"Détection précoce des pannes via analyse de vibrations et température des capteurs IoT.", saved:false },
+  { id:15, title:"Application de livraison alimentaire avec optimisation de routes", category:"Mobile", difficulty:"medium", techs:["Flutter","Google Maps API","Node.js","Socket.io"], description:"App mobile avec tracking temps réel, optimisation IA des itinéraires de livraison.", saved:false },
+  { id:16, title:"Plateforme d'enseignement en ligne avec suivi adaptatif", category:"Education Tech", difficulty:"medium", techs:["React","Django","PostgreSQL","Redis"], description:"LMS avec parcours personnalisés, quiz adaptatifs et tableau de bord des progrès.", saved:false },
+  { id:17, title:"Système de reconnaissance faciale pour contrôle d'accès", category:"Réseaux / Sécurité", difficulty:"hard", techs:["Python","OpenCV","DeepFace","Raspberry Pi"], description:"Portier intelligent avec authentification biométrique et journal d'accès cloud.", saved:false },
+  { id:18, title:"Marketplace d'artisanat tunisien avec paiement en ligne", category:"E-Commerce", difficulty:"easy", techs:["Vue.js","Laravel","Stripe API","MySQL"], description:"Plateforme B2C connectant artisans tunisiens et acheteurs locaux/internationaux.", saved:false },
+];
+
+const companies = [
+  { id:1, name:"Vermeg", logo:"V", city:"Tunis", sector:"Fintech", rating:4.5, reviews:128, techs:["Java","React","Oracle","Kafka"], email:"rh@vermeg.com", website:"vermeg.com", description:"Leader mondial en logiciels financiers, Vermeg emploie +1500 personnes dont 800 en Tunisie. Spécialisé en solutions de capital markets et d'assurance.", stages:12 },
+  { id:2, name:"Telnet Holding", logo:"T", city:"Ariana", sector:"Offshore / Conseil", rating:4.2, reviews:94, techs:["Angular","Spring Boot",".NET","Azure"], email:"careers@telnet.com.tn", website:"telnet.com.tn", description:"Groupe multinational tunisien spécialisé en ingénierie informatique, conseil et outsourcing avec présence dans 14 pays.", stages:20 },
+  { id:3, name:"Sofrecom", logo:"S", city:"Tunis", sector:"Telecom", rating:4.0, reviews:67, techs:["Python","Big Data","ML","Agile"], email:"drh@sofrecom.com.tn", website:"sofrecom.com", description:"Filiale d'Orange spécialisée en conseil et services télécom. Forte présence en Afrique avec expertise en transformation digitale.", stages:8 },
+  { id:4, name:"InstaDeep", logo:"ID", city:"Tunis", sector:"IA / Recherche", rating:4.8, reviews:45, techs:["PyTorch","TensorFlow","Reinforcement Learning","Python"], email:"talent@instadeep.com", website:"instadeep.com", description:"Startup deeptech de renommée mondiale, cofondée par des Tunisiens, spécialisée en RL et optimisation industrielle par IA.", stages:6 },
+  { id:5, name:"Proxym Group", logo:"P", city:"Sousse", sector:"Offshore / Dev", rating:4.3, reviews:88, techs:["React","Angular","Java",".NET","iOS","Android"], email:"rh@proxym.com", website:"proxym.com", description:"ESN tunisienne leader avec 700+ collaborateurs, spécialisée en développement logiciel et transformation digitale pour clients européens.", stages:15 },
+  { id:6, name:"CGI Tunisia", logo:"C", city:"Tunis", sector:"Conseil IT / Offshore", rating:4.1, reviews:112, techs:["SAP","Java","DevOps","Cloud AWS"], email:"recrutement@cgi.com", website:"cgi.com/fr/fr/tunisie", description:"Filiale du groupe CGI (Canada), l'une des plus grandes entreprises de services numériques avec 300+ experts en Tunisie.", stages:18 },
+  { id:7, name:"Wevioo", logo:"W", city:"Ariana", sector:"Conseil Digital", rating:4.2, reviews:56, techs:["React Native","Vue.js","Node.js","MongoDB"], email:"careers@wevioo.com", website:"wevioo.com", description:"Cabinet conseil en transformation numérique présent en Tunisie, France et Moyen-Orient. Expertise en digital et data.", stages:10 },
+  { id:8, name:"STMicroelectronics", logo:"ST", city:"Tunis", sector:"Semi-conducteurs", rating:4.6, reviews:73, techs:["C/C++","RTOS","FPGA","ARM","PCB Design"], email:"stcareers@st.com", website:"st.com", description:"Géant mondial des semi-conducteurs avec un important centre de R&D à Tunis. Idéal pour les passionnés d'embarqué et IoT.", stages:9 },
+  { id:9, name:"Alten Tunisie", logo:"A", city:"Tunis", sector:"Ingénierie & Conseil", rating:4.1, reviews:61, techs:["Java","Python","Angular","Cloud Azure"], email:"recrutement@alten.com.tn", website:"alten.com/fr/tunisie", description:"Filiale du groupe Alten, leader mondial en ingénierie et IT. Centre de compétences à Tunis avec 400+ ingénieurs.", stages:14 },
+  { id:10, name:"Talan Tunisie", logo:"TL", city:"Tunis", sector:"Conseil Digital", rating:4.3, reviews:48, techs:["React","Node.js","IA","DevOps"], email:"careers@talan.com", website:"talan.com", description:"Cabinet de conseil en innovation et transformation digitale, avec expertise forte en IA et développement produit.", stages:11 },
+  { id:11, name:"Aptiv Tunisia", logo:"AP", city:"Bizerte", sector:"Automobile / Embarqué", rating:4.4, reviews:55, techs:["C","C++","AUTOSAR","CAN","LIN"], email:"aptiv.tn@aptiv.com", website:"aptiv.com", description:"Fournisseur mondial de technologies automobiles. Centre d'ingénierie embarquée à Bizerte spécialisé en ECU et réseaux véhicules.", stages:7 },
+  { id:12, name:"Digit'All Solutions", logo:"D", city:"Sousse", sector:"Blockchain / Fintech", rating:4.0, reviews:29, techs:["Solidity","Ethereum","React","Spring Boot"], email:"contact@digitall.tn", website:"digitall.tn", description:"Start-up tunisienne spécialisée en solutions Blockchain et Fintech pour marchés africains et européens.", stages:5 },
+];
+
+const cvTemplates = [
+  { id:1, name:"Classique Pro", desc:"Design épuré et professionnel, idéal pour tous secteurs", category:"Professionnel", colors:["#1e40af","#60a5fa","#e2e8f0"], downloads:1240 },
+  { id:2, name:"Tech Dark", desc:"Design sombre et moderne pour les développeurs et ingénieurs", category:"Tech / Dev", colors:["#0f172a","#3b82f6","#1e293b"], downloads:987 },
+  { id:3, name:"Minimal Clean", desc:"Minimalisme élégant pour mettre en valeur vos compétences", category:"Minimaliste", colors:["#ffffff","#000000","#f1f5f9"], downloads:1456 },
+  { id:4, name:"Startup Vibe", desc:"Design coloré et créatif pour les profils innovants", category:"Créatif", colors:["#7c3aed","#a78bfa","#f5f3ff"], downloads:734 },
+  { id:5, name:"Data Scientist", desc:"Optimisé pour les profils data avec section skills avancée", category:"Data / IA", colors:["#059669","#34d399","#f0fdf4"], downloads:612 },
+  { id:6, name:"Academique", desc:"Format académique pour Master et thèses de doctorat", category:"Académique", colors:["#92400e","#f59e0b","#fffbeb"], downloads:445 },
+];
+
+const reports = [
+  { id:1, title:"Développement d'une plateforme de gestion des congés avec Spring Boot et React", specialty:"Génie Logiciel", university:"INSAT", year:2024, pages:92, description:"Architecture microservices, CI/CD avec GitLab, déploiement Docker Swarm." },
+  { id:2, title:"Conception et implémentation d'un modèle de détection d'anomalies réseau par Deep Learning", specialty:"Réseaux & Télécoms", university:"SUP'COM", year:2024, pages:106, description:"LSTM et Autoencoder pour la détection d'intrusions en temps réel." },
+  { id:3, title:"Application mobile de téléconsultation médicale avec Flutter et Firebase", specialty:"Génie Logiciel", university:"ESPRIT", year:2023, pages:78, description:"WebRTC, ordonnances électroniques, prise de RDV intelligent." },
+  { id:4, title:"Système de vision par ordinateur pour le contrôle qualité industriel", specialty:"Systèmes Intelligents", university:"ENSI", year:2024, pages:115, description:"YOLO v8, caméras industrielles, pipeline de traitement d'images temps réel." },
+  { id:5, title:"Migration d'une architecture monolithique vers les microservices AWS", specialty:"Architecture SI", university:"INSAT", year:2023, pages:89, description:"Kubernetes, API Gateway, monitoring avec Prometheus/Grafana.", },
+  { id:6, title:"Développement d'un système de recommandation basé sur le filtrage collaboratif", specialty:"Intelligence Artificielle", university:"FST", year:2024, pages:98, description:"Collaborative Filtering, Matrix Factorization, évaluation et A/B testing." },
+  { id:7, title:"Conception d'un système embarqué de surveillance agricole IoT", specialty:"Systèmes Embarqués", university:"ENIT", year:2023, pages:88, description:"STM32, capteurs environnementaux, transmission LoRaWAN, tableau de bord." },
+  { id:8, title:"Analyse de sentiment multilingue sur les réseaux sociaux tunisiens", specialty:"Intelligence Artificielle", university:"ENSI", year:2024, pages:72, description:"BERT fine-tuned sur corpus arabe/français, API de déploiement FastAPI." },
+  { id:9, title:"Développement d'une application de gestion de stock avec React et Spring Boot", specialty:"Génie Logiciel", university:"ESPRIT", year:2024, pages:84, description:"Architecture MVC, JWT auth, dashboard analytique temps réel." },
+  { id:10, title:"Plateforme de télémédecine avec intelligence artificielle pour le diagnostic", specialty:"Systèmes Intelligents", university:"FST", year:2023, pages:110, description:"Classification d'images médicales par CNN, consultation vidéo WebRTC." },
+  { id:11, title:"Implémentation d'un réseau SDN pour optimiser la QoS dans les réseaux 5G", specialty:"Réseaux & Télécoms", university:"SUP'COM", year:2024, pages:95, description:"OpenFlow, contrôleur Ryu, simulation avec Mininet." },
+  { id:12, title:"Conception d'un système de vote électronique sécurisé sur Blockchain", specialty:"Cybersécurité", university:"INSAT", year:2023, pages:102, description:"Smart contracts Ethereum, chiffrement homomorphe, interface Angular." },
+];
+
+const faqData = [
+  { q:"Comment s'inscrire sur TunStage ?", a:"Cliquez sur 'Connexion' en haut à droite, puis 'Inscription'. Remplissez votre profil étudiant avec votre email universitaire et vos informations." },
+  { q:"Comment postuler à un stage ?", a:"Trouvez le stage qui vous convient, cliquez sur 'Postuler', joignez votre CV en PDF et rédigez une courte lettre de motivation directement sur la plateforme." },
+  { q:"Comment sauvegarder des idées PFE ?", a:"Connectez-vous à votre compte, puis cliquez sur l'icône cœur sur chaque idée PFE. Vos idées sauvegardées apparaissent dans votre profil." },
+  { q:"Les templates CV sont-ils gratuits ?", a:"Oui ! Tous les templates CV sont gratuits et téléchargeables. Connectez-vous simplement pour accéder au téléchargement." },
+  { q:"Comment publier une offre de stage pour ma société ?", a:"Contactez-nous via le formulaire ou à l'adresse contact@tunstage.tn. Nos offres pour les sociétés partenaires sont à partir de 0 DT." },
+];
+
+const adminUsers = [
+  { name:"Ahmed Hamdi", email:"ahmed@etudiant.insat.tn", school:"INSAT", apps:5, status:"active" },
+  { name:"Salma Ben Ali", email:"salma@esprit.tn", school:"ESPRIT", apps:3, status:"active" },
+  { name:"Mohamed Khelil", email:"mk@fst.utm.tn", school:"FST", apps:1, status:"active" },
+  { name:"Ines Chaabane", email:"ines@sup.com", school:"SUP'COM", apps:8, status:"active" },
+  { name:"Khaled Mansour", email:"km@ensi.ens.tn", school:"ENSI", apps:0, status:"pending" },
+];
+
+const pendingItems = [
+  { content:"Offre stage Angular chez DataPower", by:"DataPower RH", type:"Stage", date:"28/05/2025" },
+  { content:"Avis société — Alten Tunisie (note 3.5)", by:"Étudiant anonyme", type:"Avis", date:"27/05/2025" },
+  { content:"Idée PFE — Blockchain santé", by:"Ahmed Hamdi", type:"PFE", date:"26/05/2025" },
+];
+
+const techStats = [
+  { name:"React", pct:85 }, { name:"Spring Boot", pct:72 },
+  { name:"Python", pct:68 }, { name:"Angular", pct:61 },
+  { name:"Flutter", pct:44 }, { name:"Node.js", pct:55 },
+];
+
+// ══════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════
+let currentUser = null;
+let favorites = JSON.parse(localStorage.getItem('ts_favs') || '[]');
+let savedPFE = JSON.parse(localStorage.getItem('ts_pfe') || '[]');
+let applications = JSON.parse(localStorage.getItem('ts_apps') || '[]');
+let stagesPage = 1;
+const stagesPerPage = 9;
+let filteredStages = [...stages];
+let filteredPFE = [...pfeIdeas];
+let filteredCompanies = [...companies];
+let filteredReports = [...reports];
+let selectedPFECat = '';
+let selectedPFEDiff = '';
+let selectedReportSpec = '';
+let filterFree = false;
+
+// ══════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const btnMap = { home:0, stages:1, 'free-stages':2, pfe:3, companies:4, cv:5, reports:6, contact:7 };
+  const links = document.querySelectorAll('.nav-link');
+  if (btnMap[id] !== undefined && links[btnMap[id]]) links[btnMap[id]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'profile' && !currentUser) { openAuth(); return; }
+  if (id === 'free-stages') { renderFreeStagesPage(); }
+}
+
+// ══════════════════════════════════════════════════
+// MOBILE MENU
+// ══════════════════════════════════════════════════
+function toggleMobileMenu() {
+  const m = document.getElementById('mobileMenu');
+  const icon = document.getElementById('hamburgerIcon');
+  m.classList.toggle('open');
+  icon.className = m.classList.contains('open') ? 'fas fa-times' : 'fas fa-bars';
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburgerIcon').className = 'fas fa-bars';
+}
+
+// ══════════════════════════════════════════════════
+// THEME
+// ══════════════════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-sun';
+  localStorage.setItem('ts_theme', isDark ? 'light' : 'dark');
+}
+(function() {
+  const t = localStorage.getItem('ts_theme');
+  if (t === 'dark') { document.documentElement.setAttribute('data-theme','dark'); document.getElementById('themeIcon').className = 'fas fa-sun'; }
+})();
+
+// ══════════════════════════════════════════════════
+// NOTIFICATIONS
+// ══════════════════════════════════════════════════
+function toggleNotif() {
+  const panel = document.getElementById('notifPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) document.getElementById('notifDot').style.display = 'none';
+}
+document.addEventListener('click', e => {
+  const panel = document.getElementById('notifPanel');
+  const btn = document.getElementById('notifBtn');
+  if (!panel.contains(e.target) && !btn.contains(e.target)) panel.classList.remove('open');
+});
+
+// ══════════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════════
+function showToast(msg, type = 'info') {
+  const icons = { success: 'fa-check-circle', info: 'fa-info-circle', error: 'fa-exclamation-circle' };
+  const colors = { success: 'var(--success)', info: 'var(--primary)', error: 'var(--danger)' };
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fas ${icons[type]}" style="color:${colors[type]};font-size:18px;flex-shrink:0;"></i><span>${msg}</span>`;
+  document.getElementById('toastContainer').appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateX(20px)'; t.style.transition='all 0.3s'; setTimeout(() => t.remove(), 300); }, 3000);
+}
+
+// ══════════════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════════════
+function openAuth() { document.getElementById('authModal').classList.add('open'); }
+function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
+function switchAuthTab(tab) {
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('loginTab').className = 'tab' + (tab === 'login' ? ' active' : '');
+  document.getElementById('registerTab').className = 'tab' + (tab === 'register' ? ' active' : '');
+}
+function doLogin() {
+  currentUser = { name: 'Salma Azzabi', email: 'salma@etudiant.insat.tn', school: 'INSAT', level: 'Ingénieur 4', initials: 'SA', isStudent: true };
+  closeAuth();
+  document.getElementById('loginBtn').innerHTML = '<i class="fas fa-graduation-cap" style="color:var(--success);"></i> Salma';
+  document.getElementById('loginBtn').onclick = () => showPage('profile');
+  showToast('Bienvenue Salma ! 🎓 Accès étudiant gratuit activé.', 'success');
+  renderProfilePage();
+  renderFreeStagesPage();
+}
+function doRegister() {
+  const p = document.getElementById('regPrenom').value || 'Étudiant';
+  const n = document.getElementById('regNom').value || '';
+  currentUser = { name: `${p} ${n}`.trim(), email: document.getElementById('regEmail').value, school: document.getElementById('regEcole').value, level: document.getElementById('regLevel').value, initials: (p[0]||'E')+(n[0]||'T'), isStudent: isStudentSelected };
+  closeAuth();
+  const icon = isStudentSelected ? '<i class="fas fa-graduation-cap" style="color:var(--success);"></i>' : '<i class="fas fa-user"></i>';
+  document.getElementById('loginBtn').innerHTML = `${icon} ${p}`;
+  document.getElementById('loginBtn').onclick = () => showPage('profile');
+  if (isStudentSelected) {
+    showToast(`🎓 Bienvenue ${p} ! Ton accès étudiant gratuit est activé 🎉`, 'success');
+    setTimeout(() => showToast('💡 Découvre les stages 100% gratuits pour étudiants !', 'info'), 1500);
+  } else {
+    showToast(`Compte créé avec succès ! Bienvenue ${p} 🎉`, 'success');
+  }
+  renderProfilePage();
+  renderFreeStagesPage();
+}
+document.getElementById('authModal').addEventListener('click', e => { if (e.target === document.getElementById('authModal')) closeAuth(); });
+
+// ══════════════════════════════════════════════════
+// HERO SEARCH
+// ══════════════════════════════════════════════════
+function heroSearchInput() {
+  const q = document.getElementById('heroSearch').value;
+  if (q.length > 0 && event && event.key === 'Enter') heroSearch();
+}
+function heroSearch() {
+  const q = document.getElementById('heroSearch').value;
+  const type = document.getElementById('heroTypeFilter').value;
+  document.getElementById('stageSearch').value = q;
+  document.getElementById('stageType').value = type;
+  showPage('stages');
+  filterStages();
+}
+function filterByTag(tag) {
+  document.getElementById('stageSearch').value = tag;
+  showPage('stages');
+  filterStages();
+}
+
+// ══════════════════════════════════════════════════
+// STAGES
+// ══════════════════════════════════════════════════
+function renderStageCard(s, compact) {
+  const isFav = favorites.includes(s.id);
+  const techBadges = s.techs.slice(0,3).map(t => `<span class="badge badge-gray">${t}</span>`).join('');
+  const typeColor = { 'PFE':'blue', 'Stage été':'teal', 'Alternance':'purple' }[s.type] || 'gray';
+  const freeBadge = s.free ? `<span class="free-badge"><i class="fas fa-graduation-cap" style="font-size:10px;"></i> Gratuit Étudiant</span>` : '';
+  return `
+    <div class="stage-card${s.free?' free-card':''}" id="scard-${s.id}">
+      <div class="card-header">
+        <div class="company-logo">${s.logo}</div>
+        <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav(${s.id},this)" title="Sauvegarder">
+          <i class="${isFav?'fas':'far'} fa-heart"></i>
+        </button>
+      </div>
+      ${freeBadge ? `<div style="margin-bottom:8px;">${freeBadge}</div>` : ''}
+      <div class="card-title">${s.title}</div>
+      <div class="card-company"><i class="fas fa-building" style="margin-right:4px;font-size:11px;"></i>${s.company} · ${s.city}</div>
+      <div class="card-badges">
+        <span class="badge badge-${typeColor}">${s.type}</span>
+        ${techBadges}
+      </div>
+      <p style="font-size:13px;color:var(--text3);line-height:1.5;margin-bottom:10px;">${s.description}</p>
+      <div class="card-meta">
+        <span><i class="fas fa-map-marker-alt"></i>${s.city}</span>
+        <span><i class="fas fa-clock"></i>${s.posted}</span>
+        <span><i class="fas fa-code"></i>${s.domain}</span>
+      </div>
+      <div class="card-footer">
+        <span class="salary"><i class="fas fa-money-bill-wave" style="font-size:11px;"></i> ${s.salary}</span>
+        <button class="apply-btn" onclick="openApply(${s.id},'${s.title} — ${s.company}')">Postuler →</button>
+      </div>
+    </div>`;
+}
+
+function filterStages() {
+  const q = document.getElementById('stageSearch').value.toLowerCase();
+  const type = document.getElementById('stageType').value;
+  const city = document.getElementById('stageCity').value;
+  const domain = document.getElementById('stageDomain').value;
+  const tech = document.getElementById('stageTech').value;
+  filteredStages = stages.filter(s =>
+    (!q || s.title.toLowerCase().includes(q) || s.company.toLowerCase().includes(q) || s.techs.join(' ').toLowerCase().includes(q)) &&
+    (!type || s.type === type) && (!city || s.city === city) &&
+    (!domain || s.domain === domain) && (!tech || s.techs.includes(tech)) &&
+    (!filterFree || s.free)
+  );
+  stagesPage = 1;
+  renderStagesGrid();
+}
+
+function renderStagesGrid() {
+  const start = (stagesPage - 1) * stagesPerPage;
+  const slice = filteredStages.slice(start, start + stagesPerPage);
+  document.getElementById('stagesCount').innerHTML = `<strong>${filteredStages.length}</strong> offre${filteredStages.length>1?'s':''} trouvée${filteredStages.length>1?'s':''}`;
+  document.getElementById('stagesGrid').innerHTML = slice.length
+    ? slice.map(s => renderStageCard(s)).join('')
+    : '<div class="empty-state"><i class="fas fa-search"></i><h3>Aucun stage trouvé</h3><p>Modifiez vos critères de recherche</p></div>';
+  renderStagesPagination();
+}
+
+function renderStagesPagination() {
+  const total = Math.ceil(filteredStages.length / stagesPerPage);
+  if (total <= 1) { document.getElementById('stagesPagination').innerHTML = ''; return; }
+  let html = `<button class="page-btn prev" onclick="goPage(${stagesPage-1})" ${stagesPage===1?'disabled':''}><i class="fas fa-chevron-left"></i> Préc</button>`;
+  for (let i = 1; i <= total; i++) {
+    if (i === 1 || i === total || Math.abs(i - stagesPage) <= 1) {
+      html += `<button class="page-btn ${i===stagesPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+    } else if (Math.abs(i - stagesPage) === 2) html += '<span style="padding:0 4px;color:var(--text4);">…</span>';
+  }
+  html += `<button class="page-btn next" onclick="goPage(${stagesPage+1})" ${stagesPage===total?'disabled':''}>Suiv <i class="fas fa-chevron-right"></i></button>`;
+  document.getElementById('stagesPagination').innerHTML = html;
+}
+
+function goPage(p) {
+  const total = Math.ceil(filteredStages.length / stagesPerPage);
+  if (p < 1 || p > total) return;
+  stagesPage = p;
+  renderStagesGrid();
+  document.getElementById('page-stages').scrollTo({top:0});
+  window.scrollTo({top:100,behavior:'smooth'});
+}
+
+function clearStageFilters() {
+  document.getElementById('stageSearch').value = '';
+  document.getElementById('stageType').value = '';
+  document.getElementById('stageCity').value = '';
+  document.getElementById('stageDomain').value = '';
+  document.getElementById('stageTech').value = '';
+  filteredStages = [...stages];
+  stagesPage = 1;
+  renderStagesGrid();
+}
+
+// ══════════════════════════════════════════════════
+// FREE FILTER TOGGLE (stages page)
+// ══════════════════════════════════════════════════
+function toggleFreeFilter() {
+  filterFree = !filterFree;
+  const btn = document.getElementById('freeToggleBtn');
+  btn.classList.toggle('active', filterFree);
+  filterStages();
+  if (filterFree) showToast('🎓 Affichage des stages gratuits étudiants', 'success');
+}
+
+function activateFreeFilter() {
+  filterFree = true;
+  showPage('stages');
+  const btn = document.getElementById('freeToggleBtn');
+  if (btn) btn.classList.add('active');
+  filterStages();
+}
+
+// ══════════════════════════════════════════════════
+// FREE STAGES PAGE
+// ══════════════════════════════════════════════════
+function renderFreeStagesPage() {
+  const type   = document.getElementById('freeStageType').value;
+  const city   = document.getElementById('freeStageCity').value;
+  const domain = document.getElementById('freeStageDomain').value;
+
+  const freeStages = stages.filter(s =>
+    s.free &&
+    (!type   || s.type   === type)   &&
+    (!city   || s.city   === city)   &&
+    (!domain || s.domain === domain)
+  );
+
+  document.getElementById('freeStagesCountBig').textContent = stages.filter(s => s.free).length;
+  document.getElementById('freeStagesPageCount').innerHTML =
+    `<strong>${freeStages.length}</strong> stage${freeStages.length>1?'s':''} gratuit${freeStages.length>1?'s':''} trouvé${freeStages.length>1?'s':''}`;
+
+  document.getElementById('freeStagesPageGrid').innerHTML = freeStages.length
+    ? freeStages.map(s => renderStageCard(s)).join('')
+    : '<div class="empty-state"><i class="fas fa-search"></i><h3>Aucun stage trouvé</h3><p>Modifiez les filtres</p></div>';
+
+  // Show/hide login prompt
+  const prompt = document.getElementById('freeStagesLoginPrompt');
+  if (prompt) prompt.style.display = !currentUser ? 'block' : 'none';
+
+  // Show/hide welcome vs CTA
+  const loginCTA     = document.getElementById('freeLoginCTA');
+  const welcomeDiv   = document.getElementById('freeStudentWelcome');
+  const welcomeName  = document.getElementById('freeWelcomeName');
+  if (loginCTA && welcomeDiv) {
+    if (currentUser) {
+      loginCTA.style.display   = 'none';
+      welcomeDiv.style.display = 'block';
+      if (welcomeName) welcomeName.textContent = `Bonjour ${currentUser.name.split(' ')[0]} ! 👋`;
+    } else {
+      loginCTA.style.display   = 'block';
+      welcomeDiv.style.display = 'none';
+    }
+  }
+}
+
+// ══════════════════════════════════════════════════
+// STUDENT REGISTRATION OPTION
+// ══════════════════════════════════════════════════
+let isStudentSelected = true; // default checked
+function toggleStudentOption() {
+  isStudentSelected = !isStudentSelected;
+  const box     = document.getElementById('studentOptionBox');
+  const preview = document.getElementById('studentFreePerksPreview');
+  if (box)     box.classList.toggle('selected', isStudentSelected);
+  if (preview) preview.style.display = isStudentSelected ? 'flex' : 'none';
+}
+
+// ══════════════════════════════════════════════════
+// FAVORITES
+// ══════════════════════════════════════════════════
+function toggleFav(id, btn) {
+  if (!currentUser) { openAuth(); showToast('Connectez-vous pour sauvegarder','info'); return; }
+  const idx = favorites.indexOf(id);
+  if (idx > -1) {
+    favorites.splice(idx, 1);
+    btn.className = 'fav-btn';
+    btn.innerHTML = '<i class="far fa-heart"></i>';
+    showToast('Retiré des favoris', 'info');
+  } else {
+    favorites.push(id);
+    btn.className = 'fav-btn active';
+    btn.innerHTML = '<i class="fas fa-heart"></i>';
+    showToast('Ajouté aux favoris ❤️', 'success');
+  }
+  localStorage.setItem('ts_favs', JSON.stringify(favorites));
+}
+
+// ══════════════════════════════════════════════════
+// APPLY
+// ══════════════════════════════════════════════════
+function openApply(id, title) {
+  if (!currentUser) { openAuth(); showToast('Connectez-vous pour postuler','info'); return; }
+  document.getElementById('applyJobTitle').textContent = title;
+  document.getElementById('applyModal').classList.add('open');
+  document.getElementById('applyModal').dataset.stageId = id;
+}
+function submitApplication() {
+  const id = parseInt(document.getElementById('applyModal').dataset.stageId);
+  if (!applications.find(a => a.id === id)) {
+    applications.push({ id, date: new Date().toLocaleDateString('fr-FR'), status: 'En cours' });
+    localStorage.setItem('ts_apps', JSON.stringify(applications));
+  }
+  document.getElementById('applyModal').classList.remove('open');
+  showToast('Candidature envoyée avec succès ! 🚀', 'success');
+}
+document.getElementById('applyModal').addEventListener('click', e => { if (e.target === document.getElementById('applyModal')) document.getElementById('applyModal').classList.remove('open'); });
+
+// ══════════════════════════════════════════════════
+// PFE
+// ══════════════════════════════════════════════════
+function renderPFECard(idea) {
+  const diffClass = { easy: 'diff-easy', medium: 'diff-medium', hard: 'diff-hard' }[idea.difficulty];
+  const diffLabel = { easy: 'Facile', medium: 'Moyen', hard: 'Avancé' }[idea.difficulty];
+  const isSaved = savedPFE.includes(idea.id);
+  const techTags = idea.techs.map(t => `<span class="tech-tag">${t}</span>`).join('');
+  return `
+    <div class="pfe-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;">
+        <div class="pfe-difficulty ${diffClass}">
+          <div class="diff-dot"></div><div class="diff-dot"></div><div class="diff-dot"></div>
+          <span class="diff-label">${diffLabel}</span>
+        </div>
+        <button class="fav-btn ${isSaved?'active':''}" onclick="toggleSavedPFE(${idea.id},this)" title="Sauvegarder idée">
+          <i class="${isSaved?'fas':'far'} fa-bookmark"></i>
+        </button>
+      </div>
+      <div class="pfe-title">${idea.title}</div>
+      <div class="pfe-desc">${idea.description}</div>
+      <div style="margin-bottom:10px;"><span class="badge badge-teal" style="font-size:11px;">${idea.category}</span></div>
+      <div class="tech-stack">${techTags}</div>
+    </div>`;
+}
+
+function filterPFE() {
+  const q = document.getElementById('pfeSearch').value.toLowerCase();
+  filteredPFE = pfeIdeas.filter(p =>
+    (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.techs.join(' ').toLowerCase().includes(q)) &&
+    (!selectedPFECat || p.category === selectedPFECat) &&
+    (!selectedPFEDiff || p.difficulty === selectedPFEDiff)
+  );
+  document.getElementById('pfeCount').innerHTML = `<strong>${filteredPFE.length}</strong> idée${filteredPFE.length>1?'s':''} de PFE`;
+  document.getElementById('pfeGrid').innerHTML = filteredPFE.length
+    ? filteredPFE.map(p => renderPFECard(p)).join('')
+    : '<div class="empty-state"><i class="fas fa-lightbulb"></i><h3>Aucune idée trouvée</h3><p>Modifiez vos filtres</p></div>';
+}
+
+function toggleSavedPFE(id, btn) {
+  if (!currentUser) { openAuth(); showToast('Connectez-vous pour sauvegarder','info'); return; }
+  const idx = savedPFE.indexOf(id);
+  if (idx > -1) { savedPFE.splice(idx,1); btn.className='fav-btn'; btn.innerHTML='<i class="far fa-bookmark"></i>'; showToast('PFE retiré','info'); }
+  else { savedPFE.push(id); btn.className='fav-btn active'; btn.innerHTML='<i class="fas fa-bookmark"></i>'; showToast('PFE sauvegardé ! 📌','success'); }
+  localStorage.setItem('ts_pfe', JSON.stringify(savedPFE));
+}
+
+function setupPFESidebar() {
+  const cats = [...new Set(pfeIdeas.map(p => p.category))];
+  const catCounts = {};
+  pfeIdeas.forEach(p => { catCounts[p.category] = (catCounts[p.category]||0)+1; });
+  let html = `<div class="sidebar-item ${!selectedPFECat?'active':''}" onclick="setPFECat('')"><span>Toutes catégories</span><span class="sidebar-count">${pfeIdeas.length}</span></div>`;
+  cats.forEach(c => {
+    html += `<div class="sidebar-item ${selectedPFECat===c?'active':''}" onclick="setPFECat('${c}')"><span style="font-size:13px;">${c}</span><span class="sidebar-count">${catCounts[c]}</span></div>`;
+  });
+  document.getElementById('pfeSidebarCats').innerHTML = html;
+  const diffs = [{key:'easy',label:'Facile'},{key:'medium',label:'Moyen'},{key:'hard',label:'Avancé'}];
+  const diffCounts = {};
+  pfeIdeas.forEach(p => { diffCounts[p.difficulty] = (diffCounts[p.difficulty]||0)+1; });
+  html = `<div class="sidebar-item ${!selectedPFEDiff?'active':''}" onclick="setPFEDiff('')"><span>Tous niveaux</span></div>`;
+  diffs.forEach(d => {
+    html += `<div class="sidebar-item ${selectedPFEDiff===d.key?'active':''}" onclick="setPFEDiff('${d.key}')"><span>${d.label}</span><span class="sidebar-count">${diffCounts[d.key]||0}</span></div>`;
+  });
+  document.getElementById('pfeSidebarDiff').innerHTML = html;
+  const cloud = cats.map(c => `<span class="chip ${selectedPFECat===c?'active':''}" onclick="setPFECat('${selectedPFECat===c?'':c}')">${c}</span>`).join('');
+  document.getElementById('pfeCategoryCloud').innerHTML = `<span class="chip ${!selectedPFECat?'active':''}" onclick="setPFECat('')">Tout</span>` + cloud;
+}
+
+function setPFECat(cat) { selectedPFECat = cat; setupPFESidebar(); filterPFE(); }
+function setPFEDiff(diff) { selectedPFEDiff = diff; setupPFESidebar(); filterPFE(); }
+
+// ══════════════════════════════════════════════════
+// COMPANIES
+// ══════════════════════════════════════════════════
+function renderCompanyCard(c) {
+  const stars = '★'.repeat(Math.floor(c.rating)) + (c.rating % 1 >= 0.5 ? '½' : '') + '☆'.repeat(5 - Math.ceil(c.rating));
+  const techBadges = c.techs.slice(0,4).map(t => `<span class="badge badge-gray" style="font-size:11px;">${t}</span>`).join('');
+  return `
+    <div class="company-card">
+      <div class="company-header">
+        <div class="co-logo">${c.logo}</div>
+        <div class="co-info">
+          <h3>${c.name}</h3>
+          <div class="location"><i class="fas fa-map-marker-alt" style="font-size:11px;"></i>${c.city} · ${c.sector}</div>
+          <div style="margin-top:3px;"><span class="stars">${stars.substring(0,5)}</span><span>${c.rating} (${c.reviews} avis)</span></div>
+        </div>
+      </div>
+      <p class="co-body">${c.description}</p>
+      <div class="card-badges" style="margin-bottom:12px;">${techBadges}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:12px;color:var(--text3);"><i class="fas fa-briefcase" style="font-size:11px;color:var(--primary);"></i> ${c.stages} stages disponibles</span>
+      </div>
+      <div class="co-footer">
+        <a class="co-link" onclick="showToast('Redirection vers ${c.website}','info')"><i class="fas fa-globe"></i>${c.website}</a>
+        <a class="co-link" onclick="showToast('Email copié : ${c.email}','success')"><i class="fas fa-envelope"></i>Email</a>
+        <a class="co-link" onclick="showToast('Voir les avis de ${c.name}','info')"><i class="fas fa-comment"></i>Avis</a>
+      </div>
+    </div>`;
+}
+
+function filterCompanies() {
+  const q = document.getElementById('coSearch').value.toLowerCase();
+  const city = document.getElementById('coCity').value;
+  const sector = document.getElementById('coSector').value;
+  filteredCompanies = companies.filter(c =>
+    (!q || c.name.toLowerCase().includes(q) || c.techs.join(' ').toLowerCase().includes(q)) &&
+    (!city || c.city === city) && (!sector || c.sector === sector)
+  );
+  document.getElementById('coCount').innerHTML = `<strong>${filteredCompanies.length}</strong> société${filteredCompanies.length>1?'s':''} trouvée${filteredCompanies.length>1?'s':''}`;
+  document.getElementById('companiesGrid').innerHTML = filteredCompanies.map(c => renderCompanyCard(c)).join('');
+}
+
+// ══════════════════════════════════════════════════
+// CV TEMPLATES
+// ══════════════════════════════════════════════════
+function renderCVTemplates() {
+  const cvColors = [
+    ['#1e40af','#60a5fa'],['#0f172a','#3b82f6'],['#1e293b','#cbd5e1'],
+    ['#7c3aed','#a78bfa'],['#059669','#34d399'],['#92400e','#f59e0b'],
+  ];
+  document.getElementById('cvGrid').innerHTML = cvTemplates.map((cv,i) => {
+    const [c1,c2] = cvColors[i] || cvColors[0];
+    return `
+      <div class="cv-card">
+        <div class="cv-preview" style="background:linear-gradient(135deg,${c1},${c2});">
+          <div class="cv-mini">
+            <div class="cv-mini-line" style="background:${c1};width:60%;"></div>
+            <div class="cv-mini-line" style="background:#e2e8f0;width:40%;"></div>
+            <div style="height:1px;background:#e2e8f0;margin:8px 0;"></div>
+            <div class="cv-mini-line" style="background:#e2e8f0;width:80%;"></div>
+            <div class="cv-mini-line" style="background:#e2e8f0;width:70%;"></div>
+            <div class="cv-mini-line" style="background:#e2e8f0;width:50%;"></div>
+            <div style="height:1px;background:#e2e8f0;margin:8px 0;"></div>
+            <div class="cv-mini-line" style="background:${c2};width:55%;"></div>
+            <div class="cv-mini-line" style="background:#e2e8f0;width:65%;"></div>
+          </div>
+        </div>
+        <div class="cv-info">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+            <h3>${cv.name}</h3>
+            <span class="badge badge-gray"><i class="fas fa-download" style="font-size:10px;"></i> ${cv.downloads}</span>
+          </div>
+          <p>${cv.desc}</p>
+          <div class="cv-actions">
+            <button class="btn btn-primary" style="flex:1;justify-content:center;font-size:13px;padding:8px;" onclick="downloadCV('${cv.name}')">
+              <i class="fas fa-download"></i> Télécharger
+            </button>
+            <button class="btn btn-ghost" style="font-size:13px;padding:8px 14px;" onclick="showToast('Aperçu de ${cv.name}','info')">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function downloadCV(name) {
+  if (!currentUser) { openAuth(); showToast('Connectez-vous pour télécharger','info'); return; }
+  showToast(`Téléchargement de "${name}" en cours...`, 'success');
+}
+
+// ══════════════════════════════════════════════════
+// REPORTS
+// ══════════════════════════════════════════════════
+function renderReportCard(r) {
+  return `
+    <div class="report-card">
+      <div class="report-icon"><i class="fas fa-file-alt"></i></div>
+      <div class="report-info">
+        <h4>${r.title}</h4>
+        <p>${r.university} · ${r.year} · ${r.pages} pages · ${r.specialty}</p>
+        <p style="font-size:12px;color:var(--text4);">${r.description}</p>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn btn-primary" style="font-size:12px;padding:5px 14px;" onclick="downloadReport('${r.title}')">
+            <i class="fas fa-download"></i> Télécharger
+          </button>
+          <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px;" onclick="showToast('Aperçu du rapport','info')">
+            <i class="fas fa-eye"></i> Aperçu
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function filterReports() {
+  const q = document.getElementById('reportSearch').value.toLowerCase();
+  filteredReports = reports.filter(r =>
+    (!q || r.title.toLowerCase().includes(q) || r.specialty.toLowerCase().includes(q) || r.university.toLowerCase().includes(q)) &&
+    (!selectedReportSpec || r.specialty === selectedReportSpec)
+  );
+  document.getElementById('reportsGrid').innerHTML = filteredReports.length
+    ? filteredReports.map(r => renderReportCard(r)).join('')
+    : '<div class="empty-state"><i class="fas fa-file-pdf"></i><h3>Aucun rapport trouvé</h3></div>';
+}
+
+function setupReportSidebar() {
+  const specs = [...new Set(reports.map(r => r.specialty))];
+  const specCounts = {};
+  reports.forEach(r => { specCounts[r.specialty] = (specCounts[r.specialty]||0)+1; });
+  let html = `<div class="sidebar-item ${!selectedReportSpec?'active':''}" onclick="setReportSpec('')"><span>Toutes spécialités</span><span class="sidebar-count">${reports.length}</span></div>`;
+  specs.forEach(s => {
+    html += `<div class="sidebar-item ${selectedReportSpec===s?'active':''}" onclick="setReportSpec('${s}')"><span style="font-size:13px;">${s}</span><span class="sidebar-count">${specCounts[s]}</span></div>`;
+  });
+  document.getElementById('reportSidebar').innerHTML = html;
+}
+
+function setReportSpec(spec) { selectedReportSpec = spec; setupReportSidebar(); filterReports(); }
+
+function downloadReport(title) {
+  showToast('Téléchargement du rapport en cours...', 'success');
+}
+
+// ══════════════════════════════════════════════════
+// FAQ
+// ══════════════════════════════════════════════════
+function renderFAQ() {
+  document.getElementById('faqContainer').innerHTML = faqData.map((item,i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})">
+        <span>${item.q}</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="faq-a">${item.a}</div>
+    </div>`).join('');
+}
+
+function toggleFaq(i) {
+  const el = document.getElementById(`faq-${i}`);
+  el.classList.toggle('open');
+}
+
+// ══════════════════════════════════════════════════
+// CONTACT
+// ══════════════════════════════════════════════════
+function sendContact() {
+  showToast('Message envoyé ! Nous vous répondrons sous 24h ✉️', 'success');
+}
+
+// ══════════════════════════════════════════════════
+// PROFILE
+// ══════════════════════════════════════════════════
+function renderProfilePage() {
+  if (!currentUser) return;
+  document.getElementById('profileName').textContent = currentUser.name;
+  document.getElementById('profileTitle').textContent = `Étudiant${currentUser.level?', '+currentUser.level:''} — ${currentUser.school||''}`;
+  document.getElementById('profileAvatar').textContent = currentUser.initials || currentUser.name[0];
+  // Student badge
+  const freeTab = document.getElementById('profileFreeTab');
+  if (freeTab) freeTab.style.display = currentUser.isStudent ? 'block' : 'none';
+  // Badge in profile meta
+  const metaEl = document.querySelector('.profile-meta');
+  if (metaEl && currentUser.isStudent && !document.getElementById('studentBadgeMeta')) {
+    const badge = document.createElement('span');
+    badge.id = 'studentBadgeMeta';
+    badge.innerHTML = '<span class="student-verified-badge"><i class="fas fa-graduation-cap"></i> Étudiant Vérifié — Accès Gratuit</span>';
+    metaEl.parentNode.insertBefore(badge, metaEl);
+  }
+  switchProfileTab(document.querySelector('.profile-tab.active'), 'favoris');
+}
+
+function switchProfileTab(btn, tab) {
+  document.querySelectorAll('.profile-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  let html = '';
+  if (tab === 'favoris') {
+    const favStages = stages.filter(s => favorites.includes(s.id));
+    html = favStages.length
+      ? `<div class="cards-grid">${favStages.map(s => renderStageCard(s)).join('')}</div>`
+      : '<div class="empty-state"><i class="far fa-heart"></i><h3>Aucun favori</h3><p>Ajoutez des stages à vos favoris</p><button class="btn btn-primary" style="margin-top:16px;" onclick="showPage(\'stages\')">Explorer les stages</button></div>';
+  } else if (tab === 'candidatures') {
+    const myApps = applications.map(a => {
+      const s = stages.find(st => st.id === a.id);
+      if (!s) return '';
+      return `<div class="report-card"><div style="width:44px;height:44px;background:var(--primary-glow);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary);font-size:16px;flex-shrink:0;">${s.logo}</div><div class="report-info"><h4>${s.title}</h4><p>${s.company} · ${s.city} · Soumis le ${a.date}</p><div><span class="status-badge status-pending">${a.status}</span></div></div></div>`;
+    });
+    html = myApps.length ? myApps.join('') : '<div class="empty-state"><i class="fas fa-paper-plane"></i><h3>Aucune candidature</h3><p>Postulez à des stages pour les voir ici</p></div>';
+  } else if (tab === 'pfe-saved') {
+    const myPFE = pfeIdeas.filter(p => savedPFE.includes(p.id));
+    html = myPFE.length ? `<div class="cards-grid">${myPFE.map(p => renderPFECard(p)).join('')}</div>` : '<div class="empty-state"><i class="far fa-bookmark"></i><h3>Aucune idée PFE sauvegardée</h3><p>Explorez les idées PFE et sauvegardez vos préférées</p><button class="btn btn-primary" style="margin-top:16px;" onclick="showPage(\'pfe\')">Explorer les idées</button></div>';
+  } else if (tab === 'free-stages') {
+    const freeStages = stages.filter(s => s.free);
+    html = `<div style="background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(6,182,212,0.08));border:1px solid rgba(16,185,129,0.2);border-radius:var(--r-lg);padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px;">
+      <i class="fas fa-graduation-cap" style="color:var(--success);font-size:22px;"></i>
+      <div><strong style="color:var(--success);">Accès Étudiant Gratuit Activé 🎓</strong><br><span style="font-size:13px;color:var(--text3);">${freeStages.length} stages accessibles sans frais</span></div>
+      <button class="btn btn-outline" style="margin-left:auto;font-size:13px;padding:7px 16px;border-color:var(--success);color:var(--success);" onclick="showPage('free-stages')"><i class="fas fa-arrow-right"></i> Voir tout</button>
+    </div>
+    <div class="cards-grid">${freeStages.map(s => renderStageCard(s)).join('')}</div>`;
+  }
+  document.getElementById('profileTabContent').innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════
+// ADMIN
+// ══════════════════════════════════════════════════
+function renderAdmin() {
+  document.getElementById('adminStagesTable').innerHTML = stages.slice(0,8).map((s,i) => `
+    <tr>
+      <td><span style="font-weight:600;">${s.title}</span></td>
+      <td>${s.company}</td>
+      <td><span class="badge badge-gray">${s.city}</span></td>
+      <td><span class="badge badge-${s.type==='PFE'?'blue':s.type==='Stage été'?'teal':'purple'}">${s.type}</span></td>
+      <td>${Math.floor(Math.random()*20)+1}</td>
+      <td><span class="status-badge status-active"><i class="fas fa-circle" style="font-size:8px;"></i> Actif</span></td>
+      <td class="action-btns">
+        <button class="act-btn primary" onclick="showToast('Modification stage','info')"><i class="fas fa-edit"></i></button>
+        <button class="act-btn danger" onclick="showToast('Stage archivé','error')"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`).join('');
+  document.getElementById('adminUsersTable').innerHTML = adminUsers.map(u => `
+    <tr>
+      <td><span style="font-weight:600;">${u.name}</span></td>
+      <td style="color:var(--text3);font-size:13px;">${u.email}</td>
+      <td>${u.school}</td>
+      <td>${u.apps}</td>
+      <td><span class="status-badge ${u.status==='active'?'status-active':'status-pending'}">${u.status==='active'?'Actif':'En attente'}</span></td>
+      <td class="action-btns">
+        <button class="act-btn primary" onclick="showToast('Profil utilisateur','info')"><i class="fas fa-eye"></i></button>
+        <button class="act-btn danger" onclick="showToast('Utilisateur suspendu','error')"><i class="fas fa-ban"></i></button>
+      </td>
+    </tr>`).join('');
+  document.getElementById('adminPendingTable').innerHTML = pendingItems.map(p => `
+    <tr>
+      <td style="font-weight:500;font-size:14px;">${p.content}</td>
+      <td style="color:var(--text3);font-size:13px;">${p.by}</td>
+      <td><span class="badge badge-gray">${p.type}</span></td>
+      <td style="color:var(--text4);font-size:13px;">${p.date}</td>
+      <td class="action-btns">
+        <button class="act-btn primary" onclick="showToast('Contenu approuvé ✓','success')"><i class="fas fa-check"></i> Approuver</button>
+        <button class="act-btn danger" onclick="showToast('Contenu rejeté','error')"><i class="fas fa-times"></i></button>
+      </td>
+    </tr>`).join('');
+  document.getElementById('techBars').innerHTML = techStats.map(t => `
+    <div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+        <span style="font-size:13px;font-weight:500;">${t.name}</span>
+        <span style="font-size:12px;color:var(--text3);">${t.pct}%</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar" style="width:${t.pct}%;"></div></div>
+    </div>`).join('');
+}
+
+function switchAdminTab(btn, tabId) {
+  document.querySelectorAll('#page-admin .tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['admin-stages','admin-users','admin-pending'].forEach(id => {
+    document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════════════
+// HOME PREVIEW
+// ══════════════════════════════════════════════════
+function renderHomePreviews() {
+  document.getElementById('homeStagesGrid').innerHTML = stages.filter(s => s.featured).slice(0,3).map(s => renderStageCard(s)).join('');
+  document.getElementById('homePFEGrid').innerHTML = pfeIdeas.slice(0,3).map(p => renderPFECard(p)).join('');
+  document.getElementById('homeCompaniesGrid').innerHTML = companies.slice(0,3).map(c => renderCompanyCard(c)).join('');
+  // Free stages section on home
+  const freeOnes = stages.filter(s => s.free);
+  document.getElementById('homeFreeStagesGrid').innerHTML = freeOnes.slice(0,3).map(s => renderStageCard(s)).join('');
+  const pill = document.getElementById('freeCountNum');
+  if (pill) pill.textContent = freeOnes.length;
+}
+
+// ══════════════════════════════════════════════════
+// COUNTERS ANIMATION
+// ══════════════════════════════════════════════════
+function animateCounter(el, target, suffix = '') {
+  let start = 0; const step = target / 60;
+  const interval = setInterval(() => {
+    start += step;
+    if (start >= target) { el.textContent = target.toLocaleString('fr') + suffix; clearInterval(interval); return; }
+    el.textContent = Math.floor(start).toLocaleString('fr') + suffix;
+  }, 16);
+}
+
+// ══════════════════════════════════════════════════
+// ADMIN RESPONSIVE
+// ══════════════════════════════════════════════════
+const adminChartsStyle = document.createElement('style');
+adminChartsStyle.textContent = '@media(max-width:640px){.admin-charts{grid-template-columns:1fr!important;}}';
+document.head.appendChild(adminChartsStyle);
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+(function init() {
+  renderStagesGrid();
+  setupPFESidebar();
+  filterPFE();
+  filterCompanies();
+  renderCVTemplates();
+  setupReportSidebar();
+  filterReports();
+  renderFAQ();
+  renderAdmin();
+  renderHomePreviews();
+  renderFreeStagesPage();
+
+  // Animate counters on load
+  setTimeout(() => {
+    animateCounter(document.getElementById('cntStages'), stages.length, '+');
+    animateCounter(document.getElementById('cntCompanies'), companies.length, '+');
+    animateCounter(document.getElementById('cntPFE'), pfeIdeas.length, '+');
+    animateCounter(document.getElementById('cntCV'), cvTemplates.length, '+');
+  }, 400);
+
+  // Sticky nav shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow = window.scrollY > 10 ? 'var(--shadow-md)' : 'none';
+  });
+
+  // Show periodic fake notification
+  setTimeout(() => {
+    document.getElementById('notifDot').style.display = 'block';
+    showToast('Nouveau stage : React Dev chez InstaDeep 🚀', 'info');
+  }, 5000);
+})();
+</script>
+</body>
+</html>
